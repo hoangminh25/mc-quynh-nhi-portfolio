@@ -14,12 +14,12 @@ export function ClosingAct() {
       className="relative w-full bg-gradient-to-r from-white via-[#F4F8FD] to-[#E6F1FE] text-[#0A1D3B] border-t border-[#D6E4F5]"
     >
       {/* Poetic Appreciation Split Band */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-5 h-[400px] sm:h-[460px] lg:h-[520px] overflow-hidden relative bg-[#E8F1FC]">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-5 relative h-[480px] sm:h-[560px] lg:h-auto lg:min-h-[620px] overflow-hidden bg-[#E8F1FC]">
           <img
             src="/images/editorial/closing-portrait.webp"
             alt="MC Song Ngữ Quỳnh Nhi"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full lg:absolute lg:inset-0 object-cover object-top"
           />
           <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#F4F8FD]/90 to-transparent hidden lg:block pointer-events-none" />
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F4F8FD] via-transparent to-transparent lg:hidden pointer-events-none" />

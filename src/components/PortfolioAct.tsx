@@ -223,15 +223,17 @@ export function PortfolioAct({
               key={ev.id}
               type="button"
               onClick={() => openDossier(ev, "poster")}
-              className="group relative aspect-[4/4.6] w-full overflow-hidden bg-[#0A1D3B] text-left focus:outline-none cursor-pointer"
+              className="group relative aspect-[4/3] w-full overflow-hidden bg-[#0A1D3B] text-left focus:outline-none cursor-pointer"
             >
               <img
                 src={ev.cover}
                 alt={t(ev.title)}
                 loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className={`h-full w-full object-cover ${
+                  ev.coverPosition ?? "object-top"
+                } transition-transform duration-700 group-hover:scale-105`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D3B] via-[#0A1D3B]/35 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D3B]/95 via-[#0A1D3B]/25 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
               {/* Top badges */}
               <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">

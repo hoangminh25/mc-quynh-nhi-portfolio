@@ -224,89 +224,107 @@ export function ShowreelAct({
         </div>
       </div>
 
-      {/* 2. Centerpiece Full-Width Broadcast Screening Stage */}
+      {/* 2. Centerpiece Full-Width Split Broadcast Cinema Stage */}
       <div className="relative w-full bg-[#06142B] border-b border-white/15">
         {!isPlaying ? (
-          <div className="relative w-full h-[400px] sm:h-[520px] lg:h-[600px] overflow-hidden group">
-            {/* Full-head-intact editorial poster cover */}
-            <img
-              key={activeClip.poster}
-              src={activeClip.poster}
-              alt={t(activeClip.title)}
-              className={`h-full w-full object-cover ${
-                activeClip.posterPosition ?? "object-top"
-              } transition-transform duration-1000 group-hover:scale-[1.02]`}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06142B] via-[#06142B]/35 to-[#06142B]/30" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#06142B]/65 via-transparent to-[#06142B]/40" />
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12">
+            {/* Left: Crisp Widescreen Stage Poster + Interactive Play Medallion */}
+            <div className="lg:col-span-8 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[560px] w-full overflow-hidden group bg-[#06142B]">
+              <img
+                key={activeClip.poster}
+                src={activeClip.poster}
+                alt={t(activeClip.title)}
+                className={`h-full w-full object-cover ${
+                  activeClip.posterPosition ?? "object-top"
+                } transition-transform duration-1000 group-hover:scale-[1.02]`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06142B]/75 via-[#06142B]/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#06142B]/35 via-transparent to-[#06142B]/35" />
 
-            {/* Top Live Metadata Badges */}
-            <div className="absolute top-6 left-5 sm:left-8 lg:left-14 right-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="border border-[#93C5FD]/50 bg-[#0A1D3B]/85 backdrop-blur-md px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#E0EEFF]">
-                  {activeClip.languageLabel}
+              {/* Center Broadcast Play Medallion with Pulsing Sky-Blue Ripples */}
+              <button
+                type="button"
+                onClick={() => onSetPlaying(true)}
+                aria-label={t(activeClip.title)}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-4 cursor-pointer focus:outline-none"
+              >
+                <span className="relative flex items-center justify-center">
+                  <span className="absolute h-28 w-28 rounded-full border border-[#93C5FD]/40 animate-ping" />
+                  <span className="absolute h-24 w-24 rounded-full bg-[#1446A0]/35 backdrop-blur-sm border border-[#93C5FD]/50" />
+                  <span className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-white text-[#0A1D3B] flex items-center justify-center shadow-[0_12px_35px_rgba(10,29,59,0.45)] group-hover:scale-105 group-hover:bg-[#DBEAFE] transition-all">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-[#1446A0] text-[#1446A0] translate-x-0.5" />
+                  </span>
                 </span>
-                <span className="border border-white/25 bg-[#0A1D3B]/75 backdrop-blur-md px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white/90">
-                  {t(activeClip.categoryLabel)}
-                </span>
-              </div>
+              </button>
 
-              <span className="inline-flex items-center gap-2 border border-white/20 bg-[#0A1D3B]/75 backdrop-blur-md px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-[#93C5FD]">
-                <Maximize2 className="w-3 h-3" />
-                <span>{frameAspect}</span>
-              </span>
+              {/* Left / Right Circular Stage Navigation Arrows */}
+              <button
+                type="button"
+                onClick={() => handleStepClip(-1)}
+                aria-label="Previous showreel clip"
+                className="hidden sm:flex absolute z-10 left-5 lg:left-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStepClip(1)}
+                aria-label="Next showreel clip"
+                className="hidden sm:flex absolute z-10 right-5 lg:right-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Center Broadcast Play Medallion with Pulsing Sky-Blue Ripples */}
-            <button
-              type="button"
-              onClick={() => onSetPlaying(true)}
-              aria-label={t(activeClip.title)}
-              className="absolute inset-0 flex flex-col items-center justify-center gap-4 cursor-pointer focus:outline-none"
-            >
-              <span className="relative flex items-center justify-center">
-                <span className="absolute h-28 w-28 rounded-full border border-[#93C5FD]/40 animate-ping" />
-                <span className="absolute h-24 w-24 rounded-full bg-[#1446A0]/35 backdrop-blur-sm border border-[#93C5FD]/50" />
-                <span className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-white text-[#0A1D3B] flex items-center justify-center shadow-[0_12px_35px_rgba(10,29,59,0.45)] group-hover:scale-105 group-hover:bg-[#DBEAFE] transition-all">
-                  <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-[#1446A0] text-[#1446A0] translate-x-0.5" />
-                </span>
-              </span>
-              <span className="border border-white/30 bg-[#0A1D3B]/80 backdrop-blur-md px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-                {locale === "vi" ? "Phát Video Sân Khấu" : "Play Stage Reel"}
-              </span>
-            </button>
-
-            {/* Left / Right Circular Stage Navigation Arrows */}
-            <button
-              type="button"
-              onClick={() => handleStepClip(-1)}
-              aria-label="Previous showreel clip"
-              className="hidden sm:flex absolute left-5 lg:left-10 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/70 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleStepClip(1)}
-              aria-label="Next showreel clip"
-              className="hidden sm:flex absolute right-5 lg:right-10 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/70 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            {/* Bottom Caption Overlay */}
-            <div className="absolute inset-x-0 bottom-0 px-5 sm:px-8 lg:px-14 pb-8 pt-16 pointer-events-none flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            {/* Right: Royal-Navy Editorial Broadcast Dossier */}
+            <div className="lg:col-span-4 bg-[#081936] border-t lg:border-t-0 lg:border-l border-white/15 px-6 sm:px-8 lg:px-10 py-8 lg:py-10 flex flex-col justify-between gap-6">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#93C5FD]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="border border-[#93C5FD]/50 bg-[#0A1D3B] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#E0EEFF]">
+                      {activeClip.languageLabel}
+                    </span>
+                    <span className="border border-white/25 bg-[#0A1D3B]/80 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white/90">
+                      {t(activeClip.categoryLabel)}
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 border border-white/20 bg-[#0A1D3B] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#93C5FD]">
+                    <Maximize2 className="w-3 h-3" />
+                    <span>{frameAspect}</span>
+                  </span>
+                </div>
+
+                <p className="mt-8 text-xs uppercase tracking-[0.22em] text-[#93C5FD] font-semibold">
                   {activeClip.clientOrProgram}
                 </p>
-                <h3 className="mt-1.5 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
+
+                <h3 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-white leading-tight">
                   {t(activeClip.title)}
                 </h3>
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] text-[#DCEAFE]/80">
-                {activeIndex + 1} / {groupClips.length}
-              </span>
+
+              <div className="space-y-5 pt-6 border-t border-white/15">
+                <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#DCEAFE]/80">
+                  <span>
+                    {locale === "vi" ? "Clip đang chọn" : "Selected Reel"}
+                  </span>
+                  <span className="font-semibold text-[#93C5FD]">
+                    {activeIndex + 1} / {groupClips.length}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSetPlaying(true)}
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-white px-6 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#0A1D3B] hover:bg-[#DBEAFE] transition-colors cursor-pointer shadow-lg"
+                >
+                  <Play className="w-4 h-4 fill-[#1446A0] text-[#1446A0]" />
+                  <span>
+                    {locale === "vi" ? "Phát Video Sân Khấu" : "Play Stage Reel"}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         ) : (

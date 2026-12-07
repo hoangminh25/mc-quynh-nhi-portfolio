@@ -112,7 +112,7 @@ export function AwardsAct({ onWatchClip }: AwardsActProps) {
             transition={{ duration: 0.7, delay: idx * 0.1 }}
             className="group flex flex-col justify-between bg-gradient-to-b from-[#102A5C] via-[#0A1D3B] to-[#081733]"
           >
-            <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden">
+            <div className="relative aspect-[4/3] w-full overflow-hidden">
               <img
                 src={award.image}
                 alt={t(award.title)}
