@@ -33,9 +33,9 @@ export function HostingStylesAct() {
                 : "VERSATILE HOSTING SPECTRUM"}
             </span>
           </div>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] text-[#0A1D3B]">
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] text-[#0A1D3B] text-balance">
             {locale === "vi"
-              ? "Không Đóng Khung Ở Một Sân Khấu Duy Nhất"
+              ? "Không đóng khung ở một sân khấu duy nhất"
               : "Five Stage Personas, One Signature Elegance"}
           </h2>
         </div>

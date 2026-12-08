@@ -110,15 +110,15 @@ export function BrandLogoMarquee() {
   return (
     <div className="w-full bg-[#F4F8FD] text-[#0A1D3B] py-12 border-y border-[#D6E4F5]">
       <div className="px-5 sm:px-8 lg:px-14 mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#0B5ED7]">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0B5ED7]">
           {locale === "vi"
-            ? "ĐƯỢC TIN TƯỞNG BỞI 200+ NHÃN HÀNG & ĐƠN VỊ TỔ CHỨC"
-            : "TRUSTED BY 200+ GLOBAL BRANDS & INSTITUTIONS"}
+            ? "ĐƯỢC TIN TƯỞNG BỞI HƠN 200 NHÃN HÀNG VÀ ĐƠN VỊ TỔ CHỨC"
+            : "TRUSTED BY OVER 200 GLOBAL BRANDS AND INSTITUTIONS"}
         </p>
         <span className="text-xs font-medium text-[#475569]">
           {locale === "vi"
-            ? "Tài chính · Công nghệ · Y khoa · Ngoại giao · Lifestyle"
-            : "Finance · Tech · Healthcare · Diplomacy · Lifestyle"}
+            ? "Tài chính, Công nghệ, Y khoa, Ngoại giao và Lifestyle"
+            : "Finance, Tech, Healthcare, Diplomacy and Lifestyle"}
         </span>
       </div>
 

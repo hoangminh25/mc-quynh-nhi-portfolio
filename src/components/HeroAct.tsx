@@ -66,13 +66,12 @@ export function HeroAct() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="inline-flex items-center gap-2.5 border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] uppercase tracking-[0.26em] text-[#1446A0] shadow-xs"
+            className="inline-flex items-center border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#1446A0] shadow-xs"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1446A0] animate-pulse" />
             <span>
               {locale === "vi"
-                ? "OFFICIAL PORTFOLIO · LUXURY BILINGUAL MC (VI / EN)"
-                : "OFFICIAL PORTFOLIO · LUXURY BILINGUAL MC (VI / EN)"}
+                ? "PORTFOLIO CHÍNH THỨC, MC SONG NGỮ VIỆT / ANH"
+                : "OFFICIAL PORTFOLIO, BILINGUAL MC (VI / EN)"}
             </span>
           </motion.div>
 
@@ -85,7 +84,7 @@ export function HeroAct() {
             <p className="font-display italic text-2xl sm:text-3xl lg:text-4xl text-[#1446A0] tracking-wide">
               {locale === "vi" ? "MC Song Ngữ" : "Bilingual Event Host"}
             </p>
-            <h1 className="font-display text-5xl sm:text-7xl xl:text-[5.5rem] font-semibold leading-[0.94] tracking-tight text-[#0A1D3B] mt-2">
+            <h1 className="font-display text-5xl sm:text-7xl xl:text-[5.5rem] font-semibold leading-[0.94] tracking-tight text-[#0A1D3B] mt-2 text-balance">
               QUỲNH NHI
             </h1>
           </motion.div>
@@ -105,12 +104,10 @@ export function HeroAct() {
             transition={{ duration: 0.85, delay: 0.32 }}
             className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#33445E]"
           >
-            {locale === "vi"
-              ? "Quán Quân MC Skill Hub 2026 & Giải thưởng EMC Luxury Bilingual MC. Đồng hành cùng HSBC, 3M, LG, Lenovo, Intel, VNPT, FPT và các chương trình đối ngoại cấp Nhà nước tại TP.HCM & toàn quốc."
-              : "Champion of MC Skill Hub 2026 & EMC Luxury Bilingual MC Award. Trusted by HSBC, 3M, LG, Lenovo, Intel, VNPT, FPT, and bilateral diplomatic ceremonies across Vietnam."}
+            {t(PROFILE_INFO.heroIntro)}
           </motion.p>
 
-          {/* Clean Storytelling Action Buttons (Showreel + Portfolio only) */}
+          {/* Clean Storytelling Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,7 +120,7 @@ export function HeroAct() {
             >
               <Play className="w-4 h-4 fill-current" />
               <span>
-                {locale === "vi" ? "Xem Showreel Thực Tế" : "Watch Live Showreel"}
+                {locale === "vi" ? "Xem showreel thực tế" : "Watch live showreel"}
               </span>
             </a>
 
@@ -133,25 +130,25 @@ export function HeroAct() {
             >
               <Sparkles className="w-4 h-4" />
               <span>
-                {locale === "vi" ? "Khám Phá Sự Kiện" : "Explore Events"}
+                {locale === "vi" ? "Khám phá sự kiện" : "Explore events"}
               </span>
             </a>
           </motion.div>
         </div>
 
-        {/* Right: Edge-to-Edge Studio Portrait seamlessly blended with soft ice-white fades (100% unclipped head) */}
+        {/* Right: Studio Portrait with generous headroom framing */}
         <motion.div
           initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, delay: 0.15 }}
-          className="lg:col-span-5 relative min-h-[460px] sm:min-h-[560px] lg:h-[calc(100vh-170px)] lg:max-h-[760px] w-full overflow-hidden"
+          className="lg:col-span-5 relative min-h-[480px] sm:min-h-[580px] lg:h-[calc(100vh-170px)] lg:max-h-[760px] w-full overflow-hidden"
         >
           <img
             src="/images/editorial/hero-portrait.webp"
             alt="MC Song Ngữ Quỳnh Nhi"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-[50%_15%]"
           />
-          {/* Subtle left & bottom fades only — zero top haze over head */}
+          {/* Subtle left and bottom fades cleanly keeping headroom crisp */}
           <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#F1F7FE] via-transparent to-transparent lg:w-1/5 pointer-events-none" />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/95 via-white/35 to-transparent pointer-events-none" />
 
@@ -161,12 +158,12 @@ export function HeroAct() {
             className="group absolute bottom-6 right-5 sm:right-8 lg:right-14 flex items-center gap-3 border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-4 py-3 text-left shadow-[0_12px_32px_rgba(10,29,59,0.1)] hover:border-[#1446A0] transition-colors"
           >
             <div>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#1446A0] font-semibold">
-                {locale === "vi" ? "Danh Hiệu Nổi Bật" : "Featured Honour"}
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#1446A0] font-semibold">
+                {locale === "vi" ? "Danh hiệu nổi bật" : "Featured honour"}
               </p>
               <p className="font-display text-lg font-semibold text-[#0A1D3B]">
                 {locale === "vi"
-                  ? "Quán Quân MC Skill Hub 2026"
+                  ? "Quán quân MC Skill Hub 2026"
                   : "Champion MC Skill Hub 2026"}
               </p>
             </div>

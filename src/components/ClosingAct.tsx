@@ -33,12 +33,12 @@ export function ClosingAct() {
             </span>
           </div>
 
-          <blockquote className="mt-5 font-display italic text-2xl sm:text-3xl lg:text-4xl leading-snug text-[#0A1D3B]">
+          <blockquote className="mt-5 font-display italic text-2xl sm:text-3xl lg:text-4xl leading-snug text-[#0A1D3B] text-balance">
             “{t(PROFILE_INFO.closingQuote)}”
           </blockquote>
 
-          <p className="mt-6 text-xs uppercase tracking-[0.24em] text-[#1446A0] font-semibold">
-            — {t(PROFILE_INFO.stageName)}
+          <p className="mt-6 text-xs uppercase tracking-[0.22em] text-[#1446A0] font-semibold">
+            {t(PROFILE_INFO.stageName)}
           </p>
 
           {/* Clean Contact Summary Row (No Booking Form / No PDF / No Drive) */}
@@ -50,7 +50,7 @@ export function ClosingAct() {
                   {locale === "vi" ? "Khu vực" : "Location"}
                 </p>
                 <p className="mt-0.5 font-medium text-[#0A1D3B]">
-                  {locale === "vi" ? "TP.HCM & Toàn quốc" : "HCMC & Nationwide"}
+                  {locale === "vi" ? "TP.HCM và toàn quốc" : "HCMC and Nationwide"}
                 </p>
               </div>
             </div>
@@ -87,19 +87,19 @@ export function ClosingAct() {
 
       {/* Minimalist Full-Width Footer */}
       <footer className="w-full border-t border-[#1D407A] bg-[#0A1D3B] px-5 sm:px-8 lg:px-14 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#DCEAFE]/80">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="font-display text-lg font-semibold text-white">
             MC QUỲNH NHI
           </span>
-          <span className="text-[#60A5FA]">•</span>
-          <span>Nguyễn Huỳnh Quỳnh Nhi — Luxury Bilingual MC (VI / EN)</span>
+          <span className="h-3.5 w-px bg-[#60A5FA]/50" aria-hidden="true" />
+          <span>Nguyễn Huỳnh Quỳnh Nhi, MC song ngữ Việt / Anh</span>
         </div>
 
         <a
           href="#hero"
           className="uppercase tracking-[0.18em] text-[#93C5FD] hover:text-white transition-colors"
         >
-          {locale === "vi" ? "Về Đầu Trang ↑" : "Back to Top ↑"}
+          {locale === "vi" ? "Về đầu trang ↑" : "Back to top ↑"}
         </a>
       </footer>
     </section>

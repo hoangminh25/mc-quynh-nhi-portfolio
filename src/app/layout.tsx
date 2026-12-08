@@ -21,9 +21,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://mcquynhnhi.vn"
   ),
-  title: "MC Song Ngữ Quỳnh Nhi — Official Portfolio",
+  title: "MC Song Ngữ Quỳnh Nhi | Official Portfolio",
   description:
-    "Official Bilingual MC Portfolio of Nguyễn Huỳnh Quỳnh Nhi — Quán Quân MC Skill Hub 2026, Giải Thưởng EMC Luxury Bilingual MC, Top 30 HTV The TVFace 2025. Đồng hành cùng hơn 200+ nhãn hàng tại Việt Nam và quốc tế.",
+    "Portfolio chính thức của MC Nguyễn Huỳnh Quỳnh Nhi: Quán quân MC Skill Hub và Top 30 The TVFace 2025. Đồng hành cùng các thương hiệu, tập đoàn quốc tế như HSBC, 3M, LG, Lenovo, Intel, VNPT, FPT đến các chương trình đối ngoại cấp Nhà nước.",
   keywords: [
     "MC Quỳnh Nhi",
     "MC Song Ngữ Quỳnh Nhi",
@@ -31,18 +31,18 @@ export const metadata: Metadata = {
     "Bilingual MC Vietnam",
     "MC hội nghị",
     "MC Gala Dinner",
-    "MC Skill Hub 2026",
+    "MC Skill Hub",
   ],
   openGraph: {
-    title: "MC Song Ngữ Quỳnh Nhi — Official Portfolio",
+    title: "MC Song Ngữ Quỳnh Nhi | Official Portfolio",
     description:
-      "“Tôi không chỉ dẫn chương trình — Tôi dẫn dắt cảm xúc.” Khám phá hành trình, phong cách dẫn dắt và showreel thực tế của MC Song Ngữ Quỳnh Nhi.",
+      "“Tôi không chỉ dẫn chương trình, tôi dẫn dắt cảm xúc.” Khám phá hành trình, phong cách dẫn dắt và showreel thực tế của MC Song Ngữ Quỳnh Nhi.",
     type: "website",
     images: [
       {
         url: "/images/editorial/hero-portrait.webp",
-        width: 1680,
-        height: 1694,
+        width: 1706,
+        height: 2560,
         alt: "MC Song Ngữ Quỳnh Nhi",
       },
     ],

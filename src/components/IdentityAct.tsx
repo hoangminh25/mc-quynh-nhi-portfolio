@@ -11,23 +11,23 @@ export function IdentityAct() {
 
   const factRows = [
     {
-      label: { vi: "Họ & Tên", en: "Full Name" },
+      label: { vi: "Họ và tên", en: "Full name" },
       value: PROFILE_INFO.fullName,
     },
     {
-      label: { vi: "Ngày Sinh", en: "Date of Birth" },
+      label: { vi: "Ngày sinh", en: "Date of birth" },
       value: PROFILE_INFO.dob,
     },
     {
-      label: { vi: "Chất Giọng & Ngôn Ngữ", en: "Voice & Languages" },
+      label: { vi: "Chất giọng và ngôn ngữ", en: "Voice and languages" },
       value: t(PROFILE_INFO.accent),
     },
     {
-      label: { vi: "Hình Thể Chuẩn Sân Khấu", en: "Stage Presence" },
-      value: `${PROFILE_INFO.height} · ${PROFILE_INFO.weight}`,
+      label: { vi: "Hình thể sân khấu", en: "Stage presence" },
+      value: `${PROFILE_INFO.height}, ${PROFILE_INFO.weight}`,
     },
     {
-      label: { vi: "Khu Vực Hoạt Động", en: "Operating Base" },
+      label: { vi: "Khu vực hoạt động", en: "Operating base" },
       value: t(PROFILE_INFO.base),
     },
   ];
@@ -75,19 +75,19 @@ export function IdentityAct() {
           className="lg:col-span-7 px-5 sm:px-10 lg:px-16 xl:px-20 py-16 lg:py-24 flex flex-col justify-between bg-white"
         >
           <div>
-            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-[#1446A0] font-semibold">
+            <div className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-[#1446A0] font-semibold">
               <span>
                 {locale === "vi"
-                  ? "CHÂN DUNG & BẢN LĨNH"
-                  : "IDENTITY & STAGE CRAFT"}
+                  ? "CHÂN DUNG VÀ HÀNH TRÌNH"
+                  : "IDENTITY AND STAGE CRAFT"}
               </span>
               <span className="h-px w-12 bg-[#1446A0]/40" />
             </div>
 
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl xl:text-6xl font-semibold leading-[1.06] text-[#0A1D3B]">
+            <h2 className="mt-4 font-display text-4xl sm:text-5xl xl:text-6xl font-semibold leading-[1.06] text-[#0A1D3B] text-balance">
               {locale === "vi"
-                ? "Sự tinh tế chạm cảm xúc, bản lĩnh làm chủ mọi sân khấu"
-                : "Emotional Resonance Meets Executive Stage Command"}
+                ? "Tinh tế chạm cảm xúc, vững vàng làm chủ sân khấu"
+                : "Emotional Resonance Meets Stage Command"}
             </h2>
 
             <div className="mt-6 space-y-4 text-base sm:text-[17px] leading-relaxed text-[#33445E]">
@@ -136,15 +136,15 @@ export function IdentityAct() {
               <div className="mt-6 flex flex-wrap gap-4 text-xs text-[#647896]">
                 <span className="inline-flex items-center gap-1.5">
                   <Mic2 className="w-3.5 h-3.5 text-[#1446A0]" />
-                  {locale === "vi" ? "Song ngữ Việt – Anh" : "Bilingual VI – EN"}
+                  {locale === "vi" ? "Song ngữ Việt / Anh" : "Bilingual VI / EN"}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Ruler className="w-3.5 h-3.5 text-[#1446A0]" />
-                  1m68 · 48kg
+                  1m68, 48kg
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#1446A0]" />
-                  {locale === "vi" ? "TP.HCM & Toàn quốc" : "HCMC & Nationwide"}
+                  {locale === "vi" ? "TP.HCM và toàn quốc" : "HCMC and Nationwide"}
                 </span>
               </div>
             </div>

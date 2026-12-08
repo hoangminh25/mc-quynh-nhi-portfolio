@@ -23,16 +23,16 @@ export function AwardsAct({ onWatchClip }: AwardsActProps) {
       {/* Full-Width Section Header */}
       <div className="w-full px-5 sm:px-8 lg:px-14 pt-20 pb-12 border-b border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#93C5FD]">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#93C5FD]">
             <Trophy className="w-3.5 h-3.5" />
             <span>
-              {locale === "vi" ? "THÀNH TỰU & DANH HIỆU" : "AWARDS & RECOGNITION"}
+              {locale === "vi" ? "THÀNH TỰU VÀ DANH HIỆU" : "AWARDS AND RECOGNITION"}
             </span>
           </div>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-white">
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-white text-balance">
             {locale === "vi"
-              ? "Dấu Ấn Quán Quân & Bảo Chứng Chuyên Môn"
-              : "Championship Pedigree & Industry Recognition"}
+              ? "Dấu ấn quán quân và bảo chứng chuyên môn"
+              : "Championship Pedigree and Industry Recognition"}
           </h2>
         </div>
         <p className="max-w-lg text-sm sm:text-base text-[#DCEAFE]/80">
@@ -67,12 +67,16 @@ export function AwardsAct({ onWatchClip }: AwardsActProps) {
           transition={{ duration: 0.8 }}
           className="lg:col-span-6 px-5 sm:px-10 lg:px-14 xl:px-20 py-12 lg:py-20 flex flex-col justify-center"
         >
-          <div className="inline-flex items-center gap-2 self-start border border-[#93C5FD]/50 bg-[#1446A0]/45 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#E0EEFF]">
+          <div className="inline-flex items-center gap-2 self-start border border-[#93C5FD]/50 bg-[#1446A0]/45 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#E0EEFF]">
             <Award className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span>{flagship.year} · GRAND CHAMPION</span>
+            <span>
+              {locale === "vi"
+                ? `QUÁN QUÂN ${flagship.year}`
+                : `${flagship.year} GRAND CHAMPION`}
+            </span>
           </div>
 
-          <h3 className="mt-5 font-display text-4xl sm:text-5xl xl:text-6xl font-semibold text-white">
+          <h3 className="mt-5 font-display text-4xl sm:text-5xl xl:text-6xl font-semibold text-white text-balance">
             {t(flagship.title)}
           </h3>
           <p className="mt-2 text-sm uppercase tracking-[0.18em] text-[#93C5FD]">
@@ -92,8 +96,8 @@ export function AwardsAct({ onWatchClip }: AwardsActProps) {
                 <Play className="w-4 h-4 fill-current text-[#1446A0]" />
                 <span>
                   {locale === "vi"
-                    ? "Xem Clip Chung Kết Song Ngữ"
-                    : "Watch Champion Tango Clip"}
+                    ? "Xem clip chung kết song ngữ"
+                    : "Watch champion Tango clip"}
                 </span>
               </button>
             </div>

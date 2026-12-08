@@ -6,10 +6,10 @@ import { Menu, X } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 const NAV_LINKS = [
-  { href: "#identity", vi: "Câu Chuyện", en: "Story" },
-  { href: "#awards", vi: "Thành Tựu", en: "Honours" },
-  { href: "#styles", vi: "Phong Cách", en: "Styles" },
-  { href: "#portfolio", vi: "Sự Kiện", en: "Portfolio" },
+  { href: "#identity", vi: "Câu chuyện", en: "Story" },
+  { href: "#awards", vi: "Thành tựu", en: "Honours" },
+  { href: "#styles", vi: "Phong cách", en: "Styles" },
+  { href: "#portfolio", vi: "Sự kiện", en: "Portfolio" },
   { href: "#showreel", vi: "Showreel", en: "Showreel" },
 ];
 
