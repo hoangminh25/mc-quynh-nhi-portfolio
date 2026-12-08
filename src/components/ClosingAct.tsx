@@ -99,7 +99,7 @@ export function ClosingAct() {
           href="#hero"
           className="uppercase tracking-[0.18em] text-[#93C5FD] hover:text-white transition-colors"
         >
-          {locale === "vi" ? "Về đầu trang ↑" : "Back to top ↑"}
+          {locale === "vi" ? "Về đầu trang" : "Back to top"}
         </a>
       </footer>
     </section>

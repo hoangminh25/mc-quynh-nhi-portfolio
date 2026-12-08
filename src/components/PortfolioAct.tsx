@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowUpRight,
   Briefcase,
   Calendar,
   ChevronLeft,
@@ -301,11 +300,10 @@ export function PortfolioAct({
                   <h3 className="mt-1 font-display text-xl sm:text-2xl text-white leading-snug line-clamp-2 text-balance">
                     {t(ev.title)}
                   </h3>
-                  <div className="mt-3 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#BFDBFE] group-hover:text-white">
+                  <div className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[#BFDBFE] group-hover:text-white">
                     <span>
                       {locale === "vi" ? "Xem chi tiết" : "Open gallery"}
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </div>
               </button>

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowDownRight, Play, Sparkles } from "lucide-react";
+import { Play, Sparkles } from "lucide-react";
 import { PROFILE_INFO } from "@/data/mc-profile";
 import { useLanguage } from "./LanguageContext";
 
@@ -155,7 +155,7 @@ export function HeroAct() {
           {/* Floating credential badge */}
           <a
             href="#awards"
-            className="group absolute bottom-6 right-5 sm:right-8 lg:right-14 flex items-center gap-3 border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-4 py-3 text-left shadow-[0_12px_32px_rgba(10,29,59,0.1)] hover:border-[#1446A0] transition-colors"
+            className="group absolute bottom-6 right-5 sm:right-8 lg:right-14 flex items-center border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-4 py-3 text-left shadow-[0_12px_32px_rgba(10,29,59,0.1)] hover:border-[#1446A0] transition-colors"
           >
             <div>
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#1446A0] font-semibold">
@@ -167,7 +167,6 @@ export function HeroAct() {
                   : "Champion MC Skill Hub 2026"}
               </p>
             </div>
-            <ArrowDownRight className="w-4 h-4 text-[#1446A0] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
           </a>
         </motion.div>
       </div>
