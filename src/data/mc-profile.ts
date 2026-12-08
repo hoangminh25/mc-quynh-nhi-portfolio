@@ -429,78 +429,6 @@ export const PORTFOLIO_CATEGORIES: { id: EventCategory; label: LocalizedText }[]
 
 export const FEATURED_EVENTS: EventCaseStudy[] = [
   {
-    id: "slovakia-vietnam",
-    title: {
-      vi: "Chương trình nghệ thuật giao lưu hữu nghị Slovakia và Việt Nam",
-      en: "Slovakia and Vietnam Cultural and Diplomatic Friendship Gala",
-    },
-    client: "UBND TP.HCM và Bộ Văn hóa CH Slovakia",
-    category: "diplomacy",
-    languageBadge: "Bilingual VI/EN",
-    dateOrYear: "14/04/2026",
-    venueOrContext: {
-      vi: "Đón tiếp Bộ trưởng Bộ Văn hóa Cộng hòa Slovakia tại TP.HCM",
-      en: "Official welcome reception for Slovakia's Minister of Culture in HCMC",
-    },
-    summary: {
-      vi: "Đảm nhận vai trò MC song ngữ dẫn dắt chương trình nghệ thuật đối ngoại chào mừng Bà Martina Šimkovičová cùng lãnh đạo TP.HCM.",
-      en: "Led the bilingual diplomatic ceremony welcoming Minister Martina Šimkovičová alongside Ho Chi Minh City leadership.",
-    },
-    cover: "/images/editorial/flagship-slovakia.webp",
-    coverPosition: "object-[50%_30%]",
-    posterImage: "/images/posters/page-08.webp",
-    videoId: "1kp6ckY9g_mM2Y-42GmbhMqrZatkwvRR2",
-    featured: true,
-  },
-  {
-    id: "hsbc-phu-my-hung",
-    title: {
-      vi: "Lễ khai trương văn phòng HSBC Phú Mỹ Hưng",
-      en: "HSBC Phu My Hung Grand Opening Ceremony",
-    },
-    client: "HSBC Vietnam",
-    category: "brand",
-    languageBadge: "Bilingual VI/EN",
-    dateOrYear: "04/03/2026",
-    venueOrContext: {
-      vi: "Chi nhánh Phú Mỹ Hưng, TP.HCM",
-      en: "Phu My Hung Branch, Ho Chi Minh City",
-    },
-    summary: {
-      vi: "Dẫn song ngữ Anh và Việt nghi thức khai trương chi nhánh mới của ngân hàng HSBC trước ban giám đốc quốc tế và khách hàng ưu tiên.",
-      en: "Hosted HSBC's bilingual ribbon-cutting ceremony for international executives and premier banking guests.",
-    },
-    cover: "/images/editorial/flagship-hsbc.webp",
-    coverPosition: "object-[50%_20%]",
-    posterImage: "/images/posters/page-24.webp",
-    videoId: "1J2c-G28Rp7oZW55TUDXp1Dg3E_k5h8Jh",
-    featured: true,
-  },
-  {
-    id: "3m-pro-shop",
-    title: {
-      vi: "Khai trương 3M Pro Shop và 3M Training Việt Nam",
-      en: "3M Pro Shop and 3M Training Center Grand Opening",
-    },
-    client: "3M Vietnam",
-    category: "brand",
-    languageBadge: "Bilingual VI/EN",
-    dateOrYear: "20/06/2026",
-    venueOrContext: {
-      vi: "3M Pro Shop đầu tiên tại Việt Nam",
-      en: "First flagship 3M Pro Shop and Training Center in Vietnam",
-    },
-    summary: {
-      vi: "Dẫn dắt lễ khai trương chuỗi 3M Pro Shop đầu tiên tại Việt Nam với phong thái sang trọng và phần giao lưu cùng các chuyên gia toàn cầu.",
-      en: "Anchored 3M Vietnam's debut flagship launch with poised bilingual pacing and executive stage interviews.",
-    },
-    cover: "/images/editorial/flagship-3m.webp",
-    coverPosition: "object-top",
-    posterImage: "/images/posters/page-14.webp",
-    videoId: "1AjEspmP4kV6OOLVLVrtd4g8K89xIJRqo",
-    featured: true,
-  },
-  {
     id: "qnap-ai-world-tour",
     title: {
       vi: "Hội thảo AI quốc tế QNAP World Tour Vietnam",
@@ -543,41 +471,7 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
         poster: "/images/events-gallery/qnap-ai-world-tour/02.webp",
       },
     ],
-  },
-  {
-    id: "google-cybersecurity-workshop",
-    title: {
-      vi: "Workshop Google tại Ngày hội Sinh viên An ninh mạng 2026",
-      en: "Google Workshop at Cybersecurity Student Concert 2026",
-    },
-    client: "Google, Bộ Công An, NCA, IEC Consulting",
-    category: "tech",
-    secondaryCategories: ["diplomacy"],
-    languageBadge: "Bilingual VI/EN",
-    dateOrYear: "31/10/2026",
-    venueOrContext: {
-      vi: "Khu Du lịch Văn hóa Suối Tiên, chuyên đề Cyber Vanguard",
-      en: "Suoi Tien Cultural Park, Cyber Vanguard Workshop Stage",
-    },
-    summary: {
-      vi: "Dẫn dắt workshop chuyên đề Lá chắn trực tuyến sinh viên trong khuôn khổ Ngày hội Sinh viên An ninh mạng 2026, đồng hành cùng Google, Bộ Công An, Bộ GD&ĐT và các phần tương tác trực tiếp cùng sinh viên.",
-      en: "Hosted the Cyber Vanguard security workshop at the Cybersecurity Student Concert 2026 in partnership with Google, the Ministry of Public Security, NCA, and university student teams.",
-    },
-    cover: "/images/events/google-cybersecurity-workshop.webp",
-    coverPosition: "object-[50%_20%]",
-    posterImage: "/images/events/google-cybersecurity-workshop.webp",
-    gallery: makeGallery("google-cybersecurity-workshop", 7),
-    localVideos: [
-      {
-        id: "workshop-gg-clip",
-        src: "/videos/workshop-gg.mp4",
-        title: {
-          vi: "Toàn cảnh dẫn dắt Workshop Google và Ngày hội An ninh mạng 2026",
-          en: "Google Cybersecurity Workshop Live Hosting Reel",
-        },
-        poster: "/images/events/google-cybersecurity-workshop.webp",
-      },
-    ],
+    featured: true,
   },
   {
     id: "yep-cheil-vn",
@@ -613,6 +507,43 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
         poster: "/images/events/yep-cheil-vn.webp",
       },
     ],
+    featured: true,
+  },
+  {
+    id: "google-cybersecurity-workshop",
+    title: {
+      vi: "Workshop Google tại Ngày hội Sinh viên An ninh mạng 2026",
+      en: "Google Workshop at Cybersecurity Student Concert 2026",
+    },
+    client: "Google, Bộ Công An, NCA, IEC Consulting",
+    category: "tech",
+    secondaryCategories: ["diplomacy"],
+    languageBadge: "Bilingual VI/EN",
+    dateOrYear: "31/10/2026",
+    venueOrContext: {
+      vi: "Khu Du lịch Văn hóa Suối Tiên, chuyên đề Cyber Vanguard",
+      en: "Suoi Tien Cultural Park, Cyber Vanguard Workshop Stage",
+    },
+    summary: {
+      vi: "Dẫn dắt workshop chuyên đề Lá chắn trực tuyến sinh viên trong khuôn khổ Ngày hội Sinh viên An ninh mạng 2026, đồng hành cùng Google, Bộ Công An, Bộ GD&ĐT và các phần tương tác trực tiếp cùng sinh viên.",
+      en: "Hosted the Cyber Vanguard security workshop at the Cybersecurity Student Concert 2026 in partnership with Google, the Ministry of Public Security, NCA, and university student teams.",
+    },
+    cover: "/images/events/google-cybersecurity-workshop.webp",
+    coverPosition: "object-[50%_20%]",
+    posterImage: "/images/events/google-cybersecurity-workshop.webp",
+    gallery: makeGallery("google-cybersecurity-workshop", 7),
+    localVideos: [
+      {
+        id: "workshop-gg-clip",
+        src: "/videos/workshop-gg.mp4",
+        title: {
+          vi: "Toàn cảnh dẫn dắt Workshop Google và Ngày hội An ninh mạng 2026",
+          en: "Google Cybersecurity Workshop Live Hosting Reel",
+        },
+        poster: "/images/events/google-cybersecurity-workshop.webp",
+      },
+    ],
+    featured: true,
   },
   {
     id: "tdm-neo-vietnam-launch",
@@ -683,6 +614,78 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
         poster: "/images/events/sport-teambuilding-english.webp",
       },
     ],
+  },
+  {
+    id: "slovakia-vietnam",
+    title: {
+      vi: "Chương trình nghệ thuật giao lưu hữu nghị Slovakia và Việt Nam",
+      en: "Slovakia and Vietnam Cultural and Diplomatic Friendship Gala",
+    },
+    client: "UBND TP.HCM và Bộ Văn hóa CH Slovakia",
+    category: "diplomacy",
+    languageBadge: "Bilingual VI/EN",
+    dateOrYear: "14/04/2026",
+    venueOrContext: {
+      vi: "Đón tiếp Bộ trưởng Bộ Văn hóa Cộng hòa Slovakia tại TP.HCM",
+      en: "Official welcome reception for Slovakia's Minister of Culture in HCMC",
+    },
+    summary: {
+      vi: "Đảm nhận vai trò MC song ngữ dẫn dắt chương trình nghệ thuật đối ngoại chào mừng Bà Martina Šimkovičová cùng lãnh đạo TP.HCM.",
+      en: "Led the bilingual diplomatic ceremony welcoming Minister Martina Šimkovičová alongside Ho Chi Minh City leadership.",
+    },
+    cover: "/images/editorial/flagship-slovakia.webp",
+    coverPosition: "object-[50%_30%]",
+    posterImage: "/images/posters/page-08.webp",
+    videoId: "1kp6ckY9g_mM2Y-42GmbhMqrZatkwvRR2",
+    featured: true,
+  },
+  {
+    id: "hsbc-phu-my-hung",
+    title: {
+      vi: "Lễ khai trương văn phòng HSBC Phú Mỹ Hưng",
+      en: "HSBC Phu My Hung Grand Opening Ceremony",
+    },
+    client: "HSBC Vietnam",
+    category: "brand",
+    languageBadge: "Bilingual VI/EN",
+    dateOrYear: "04/03/2026",
+    venueOrContext: {
+      vi: "Chi nhánh Phú Mỹ Hưng, TP.HCM",
+      en: "Phu My Hung Branch, Ho Chi Minh City",
+    },
+    summary: {
+      vi: "Dẫn song ngữ Anh và Việt nghi thức khai trương chi nhánh mới của ngân hàng HSBC trước ban giám đốc quốc tế và khách hàng ưu tiên.",
+      en: "Hosted HSBC's bilingual ribbon-cutting ceremony for international executives and premier banking guests.",
+    },
+    cover: "/images/editorial/flagship-hsbc.webp",
+    coverPosition: "object-[50%_20%]",
+    posterImage: "/images/posters/page-24.webp",
+    videoId: "1J2c-G28Rp7oZW55TUDXp1Dg3E_k5h8Jh",
+    featured: true,
+  },
+  {
+    id: "3m-pro-shop",
+    title: {
+      vi: "Khai trương 3M Pro Shop và 3M Training Việt Nam",
+      en: "3M Pro Shop and 3M Training Center Grand Opening",
+    },
+    client: "3M Vietnam",
+    category: "brand",
+    languageBadge: "Bilingual VI/EN",
+    dateOrYear: "20/06/2026",
+    venueOrContext: {
+      vi: "3M Pro Shop đầu tiên tại Việt Nam",
+      en: "First flagship 3M Pro Shop and Training Center in Vietnam",
+    },
+    summary: {
+      vi: "Dẫn dắt lễ khai trương chuỗi 3M Pro Shop đầu tiên tại Việt Nam với phong thái sang trọng và phần giao lưu cùng các chuyên gia toàn cầu.",
+      en: "Anchored 3M Vietnam's debut flagship launch with poised bilingual pacing and executive stage interviews.",
+    },
+    cover: "/images/editorial/flagship-3m.webp",
+    coverPosition: "object-top",
+    posterImage: "/images/posters/page-14.webp",
+    videoId: "1AjEspmP4kV6OOLVLVrtd4g8K89xIJRqo",
+    featured: true,
   },
   {
     id: "vietsunshine-2026",

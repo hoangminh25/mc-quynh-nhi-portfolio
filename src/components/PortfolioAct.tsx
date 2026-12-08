@@ -214,16 +214,8 @@ export function PortfolioAct({
 
       {/* Filterable Full-Width Event Portfolio Wall */}
       <div className="w-full bg-[#F4F8FD] text-[#0A1D3B]">
-        <div className="w-full px-5 sm:px-8 lg:px-14 py-6 border-b border-[#D6E4F5] flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#F4F8FD]">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#1446A0] font-semibold">
-              {locale === "vi"
-                ? `KHO DỰ ÁN THỰC TẾ (${filteredEvents.length} SỰ KIỆN)`
-                : `EVENT ARCHIVE (${filteredEvents.length} PROJECTS)`}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
+        <div className="w-full border-b border-[#D6E4F5] bg-white overflow-x-auto">
+          <div className="flex flex-nowrap w-full min-w-max divide-x divide-[#D6E4F5]">
             {PORTFOLIO_CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
@@ -231,10 +223,10 @@ export function PortfolioAct({
                   key={cat.id}
                   type="button"
                   onClick={() => onCategoryChange(cat.id)}
-                  className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+                  className={`flex-1 shrink-0 whitespace-nowrap px-3.5 xl:px-4 py-4 text-[10px] xl:text-[11px] uppercase tracking-[0.06em] xl:tracking-[0.09em] text-center transition-colors cursor-pointer ${
                     isActive
-                      ? "border-[#1446A0] bg-[#1446A0] text-white font-semibold"
-                      : "border-[#BFDBFE] bg-white text-[#33445E] hover:border-[#1446A0] hover:text-[#1446A0]"
+                      ? "bg-[#1446A0] text-white font-semibold"
+                      : "bg-white text-[#33445E] hover:bg-[#EFF6FF] hover:text-[#1446A0]"
                   }`}
                 >
                   {t(cat.label)}
