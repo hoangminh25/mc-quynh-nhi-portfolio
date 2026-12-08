@@ -80,16 +80,17 @@ const VIDEO_JOBS = [
     id: "voice-check-1",
     src: path.join(DOWNLOADS, "1796695281409_5400209969369236269_5400209969369236269.mp4"),
     out: path.join(VIDEOS_DIR, "voice-check-1.mp4"),
-    mode: "crop16x9",
-    posterTime: 22,
+    mode: "sdRestore16x9",
+    posterTime: 45,
     posterOut: path.join(POSTERS_DIR, "voice-check-1.webp"),
   },
   {
     id: "voice-check-2",
     src: path.join(DOWNLOADS, "1796695281424_5400209969369236269_5400209969369236269.mp4"),
     out: path.join(VIDEOS_DIR, "voice-check-2.mp4"),
-    mode: "crop16x9",
+    mode: "sdRestore16x9",
     posterTime: 10,
+    posterPreserveBox: { left: 520, top: 680, width: 440, height: 136 },
     posterOut: path.join(POSTERS_DIR, "voice-check-2.webp"),
   },
   {
@@ -100,7 +101,7 @@ const VIDEO_JOBS = [
       "1796693910841_5400209969369236269_5400209969369236269.mp4"
     ),
     out: path.join(VIDEOS_DIR, "qnap-1.mp4"),
-    mode: "shortVertical",
+    mode: "copyFaststart",
   },
   {
     id: "qnap-2",
@@ -110,37 +111,37 @@ const VIDEO_JOBS = [
       "1796693910844_5400209969369236269_5400209969369236269.mp4"
     ),
     out: path.join(VIDEOS_DIR, "qnap-2.mp4"),
-    mode: "shortVertical",
+    mode: "copyFaststart",
   },
   {
     id: "ngay-van-hoa-vn-2026",
     src: path.join(DOWNLOADS, "Ngày Văn Hoá Việt Nam 2026.mov"),
     out: path.join(VIDEOS_DIR, "ngay-van-hoa-vn-2026.mp4"),
-    mode: "longVertical",
+    mode: "hdVertical",
   },
   {
     id: "nam-viet-hung",
     src: path.join(DOWNLOADS, "Nam Việt Hưng.mov"),
     out: path.join(VIDEOS_DIR, "nam-viet-hung.mp4"),
-    mode: "longVertical",
+    mode: "hdVertical",
   },
   {
     id: "workshop-gg",
     src: path.join(DOWNLOADS, "Workshop GG", "Workshop GG.mov"),
     out: path.join(VIDEOS_DIR, "workshop-gg.mp4"),
-    mode: "longVertical",
+    mode: "hdVertical",
   },
   {
     id: "yep-cheil-2026",
     src: path.join(DOWNLOADS, "YEP Cheil VN", "YEP Cheil 2026.mov"),
     out: path.join(VIDEOS_DIR, "yep-cheil-2026.mp4"),
-    mode: "longVertical",
+    mode: "hdVertical",
   },
   {
     id: "tdm-neo",
     src: path.join(DOWNLOADS, "Ra mat san pham TDM.Neo dau tien tai VN", "TDM.Neo.mov"),
     out: path.join(VIDEOS_DIR, "tdm-neo.mp4"),
-    mode: "longVertical",
+    mode: "hdVertical",
   },
   {
     id: "sport-teambuilding-en",
@@ -150,7 +151,7 @@ const VIDEO_JOBS = [
       "1796693836614_5400209969369236269_5400209969369236269.mp4"
     ),
     out: path.join(VIDEOS_DIR, "sport-teambuilding-en.mp4"),
-    mode: "longVertical",
+    mode: "copyFaststart",
   },
 ];
 
@@ -234,40 +235,26 @@ async function importEventGalleries() {
 }
 
 function getFfmpegArgs(job) {
-  if (job.mode === "crop16x9") {
+  if (job.mode === "copyFaststart") {
     return [
       "-y",
       "-v",
       "error",
       "-i",
       job.src,
-      "-vf",
-      "crop=360:204:0:218",
-      "-fps_mode",
-      "cfr",
-      "-r",
-      "30",
       "-c:v",
-      "libx264",
-      "-preset",
-      "medium",
-      "-profile:v",
-      "main",
-      "-pix_fmt",
-      "yuv420p",
-      "-crf",
-      "21",
+      "copy",
       "-c:a",
       "aac",
       "-b:a",
-      "96k",
+      "128k",
       "-movflags",
       "+faststart",
       job.out,
     ];
   }
 
-  if (job.mode === "shortVertical") {
+  if (job.mode === "sdRestore16x9") {
     return [
       "-y",
       "-v",
@@ -275,7 +262,7 @@ function getFfmpegArgs(job) {
       "-i",
       job.src,
       "-vf",
-      "scale=540:-2",
+      "crop=360:204:0:218,deblock=filter=strong:block=4,hqdn3d=1.2:1.2:2.5:2.5,scale=720:408:flags=lanczos,unsharp=5:5:0.75:3:3:0.25",
       "-fps_mode",
       "cfr",
       "-r",
@@ -285,19 +272,19 @@ function getFfmpegArgs(job) {
       "-preset",
       "medium",
       "-profile:v",
-      "main",
+      "high",
       "-pix_fmt",
       "yuv420p",
       "-crf",
-      "25",
+      "19",
       "-maxrate",
-      "750k",
+      "900k",
       "-bufsize",
-      "1500k",
+      "1800k",
       "-c:a",
       "aac",
       "-b:a",
-      "96k",
+      "128k",
       "-movflags",
       "+faststart",
       job.out,
@@ -311,7 +298,7 @@ function getFfmpegArgs(job) {
     "-i",
     job.src,
     "-vf",
-    "scale=540:-2",
+    "scale=720:-2:flags=lanczos",
     "-fps_mode",
     "cfr",
     "-r",
@@ -321,19 +308,19 @@ function getFfmpegArgs(job) {
     "-preset",
     "medium",
     "-profile:v",
-    "main",
+    "high",
     "-pix_fmt",
     "yuv420p",
     "-crf",
-    "27",
+    "21",
     "-maxrate",
-    "480k",
+    "1350k",
     "-bufsize",
-    "960k",
+    "2700k",
     "-c:a",
     "aac",
     "-b:a",
-    "80k",
+    "128k",
     "-movflags",
     "+faststart",
     job.out,
@@ -377,14 +364,49 @@ async function generateVoiceCheckPoster(job) {
     if (res.status !== 0 || /failed\s+-4|vkQueueSubmit/i.test(combined)) {
       throw new Error(`Real-ESRGAN failed on poster ${job.id}: ${combined}`);
     }
-    await sharp(upPng)
-      .resize({ width: 1440, kernel: sharp.kernel.lanczos3, withoutEnlargement: false })
-      .webp({ quality: 90, smartSubsample: true, effort: 5 })
-      .toFile(job.posterOut);
+
+    const baseSharp = sharp(upPng).resize(1440, 816, { kernel: sharp.kernel.lanczos3 });
+
+    if (job.posterPreserveBox) {
+      const { left, top, width, height } = job.posterPreserveBox;
+      const { data: cropData, info } = await sharp(rawPng)
+        .resize(1440, 816, { kernel: sharp.kernel.lanczos3 })
+        .sharpen({ sigma: 0.75 })
+        .extract({ left, top, width, height })
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+
+      const feather = 16;
+      for (let y = 0; y < info.height; y++) {
+        const ay = Math.min(1, y / feather);
+        for (let x = 0; x < info.width; x++) {
+          const ax = Math.min(1, x / feather, (info.width - 1 - x) / feather);
+          const alpha = Math.round(255 * Math.min(ax, ay));
+          cropData[(y * info.width + x) * 4 + 3] = alpha;
+        }
+      }
+
+      const overlayBuf = await sharp(cropData, {
+        raw: { width: info.width, height: info.height, channels: 4 },
+      })
+        .png()
+        .toBuffer();
+
+      await baseSharp
+        .composite([{ input: overlayBuf, left, top }])
+        .webp({ quality: 92, smartSubsample: true, effort: 5 })
+        .toFile(job.posterOut);
+    } else {
+      await baseSharp
+        .webp({ quality: 92, smartSubsample: true, effort: 5 })
+        .toFile(job.posterOut);
+    }
   } else {
     await sharp(rawPng)
-      .resize({ width: 1280, kernel: sharp.kernel.lanczos3, withoutEnlargement: false })
-      .webp({ quality: 90, smartSubsample: true, effort: 5 })
+      .resize(1440, 816, { kernel: sharp.kernel.lanczos3 })
+      .sharpen({ sigma: 0.8 })
+      .webp({ quality: 92, smartSubsample: true, effort: 5 })
       .toFile(job.posterOut);
   }
 
@@ -443,12 +465,18 @@ async function transcodeAllVideos() {
 }
 
 async function main() {
-  await importHeroPortrait();
-  const galleries = await importEventGalleries();
+  const videosOnly = process.argv.includes("--videos-only");
+  const manifestPath = path.join(SCRATCH_DIR, "import-manifest.json");
+  let galleries = {};
+  if (videosOnly && fs.existsSync(manifestPath)) {
+    galleries = JSON.parse(fs.readFileSync(manifestPath, "utf8")).galleries || {};
+  } else {
+    await importHeroPortrait();
+    galleries = await importEventGalleries();
+  }
   const videos = await transcodeAllVideos();
 
   const totalVideoMB = Object.values(videos).reduce((sum, v) => sum + v.sizeMB, 0);
-  const manifestPath = path.join(SCRATCH_DIR, "import-manifest.json");
   fs.writeFileSync(
     manifestPath,
     JSON.stringify({ galleries, videos, totalVideoMB: Number(totalVideoMB.toFixed(2)) }, null, 2)

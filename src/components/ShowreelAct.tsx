@@ -7,10 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Film,
-  Maximize2,
-  Monitor,
   Play,
-  Smartphone,
 } from "lucide-react";
 import { SHOWREEL_CLIPS, type ShowreelClip } from "@/data/mc-profile";
 import { useLanguage } from "./LanguageContext";
@@ -65,10 +62,6 @@ export function ShowreelAct({
 }: ShowreelActProps) {
   const { locale, t } = useLanguage();
   const [selectedTab, setSelectedTab] = useState<ClipGroup>("spotlight");
-  const [frameOverride, setFrameOverride] = useState<{
-    clipId: string;
-    aspect: FrameAspect;
-  } | null>(null);
   const filmstripRef = useRef<HTMLDivElement | null>(null);
 
   const matchClip = (clip: ShowreelClip, key: string) =>
@@ -96,11 +89,7 @@ export function ShowreelAct({
   }, [selectedFileId, groupClips]);
 
   const frameAspect: FrameAspect =
-    frameOverride?.clipId === activeClip.id
-      ? frameOverride.aspect
-      : activeClip.orientation === "portrait"
-      ? "9:16"
-      : "16:9";
+    activeClip.orientation === "portrait" ? "9:16" : "16:9";
 
   const activeIndex = useMemo(
     () => Math.max(0, groupClips.findIndex((c) => c.id === activeClip.id)),
@@ -232,41 +221,6 @@ export function ShowreelAct({
               );
             })}
           </div>
-
-          <div
-            role="group"
-            aria-label="Frame aspect toggle"
-            className="inline-flex border border-white/20 bg-[#071630] p-1"
-          >
-            <button
-              type="button"
-              onClick={() =>
-                setFrameOverride({ clipId: activeClip.id, aspect: "16:9" })
-              }
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                frameAspect === "16:9"
-                  ? "bg-[#1446A0] text-white font-semibold"
-                  : "text-[#DCEAFE]/70 hover:text-white"
-              }`}
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              <span>16:9</span>
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setFrameOverride({ clipId: activeClip.id, aspect: "9:16" })
-              }
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                frameAspect === "9:16"
-                  ? "bg-[#1446A0] text-white font-semibold"
-                  : "text-[#DCEAFE]/70 hover:text-white"
-              }`}
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>9:16</span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -323,19 +277,12 @@ export function ShowreelAct({
             {/* Right: Broadcast Dossier */}
             <div className="lg:col-span-4 bg-[#081936] border-t lg:border-t-0 lg:border-l border-white/15 px-6 sm:px-8 lg:px-10 py-8 lg:py-10 flex flex-col justify-between gap-6">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="border border-[#93C5FD]/50 bg-[#0A1D3B] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#E0EEFF]">
-                      {activeClip.languageLabel}
-                    </span>
-                    <span className="border border-white/25 bg-[#0A1D3B]/80 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white/90">
-                      {t(activeClip.categoryLabel)}
-                    </span>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 border border-white/20 bg-[#0A1D3B] px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
-                    <Maximize2 className="w-3 h-3" />
-                    <span>{frameAspect}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="border border-[#93C5FD]/50 bg-[#0A1D3B] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#E0EEFF]">
+                    {activeClip.languageLabel}
+                  </span>
+                  <span className="border border-white/25 bg-[#0A1D3B]/80 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white/90">
+                    {t(activeClip.categoryLabel)}
                   </span>
                 </div>
 
@@ -374,7 +321,7 @@ export function ShowreelAct({
         ) : (
           /* Active Live Playback Stage */
           <div className="relative w-full py-6 sm:py-8 px-4 sm:px-8 lg:px-14 bg-[#050F21]">
-            {frameAspect === "9:16" && (
+            {(frameAspect === "9:16" || activeClip.sourceQuality === "sd") && (
               <div className="absolute inset-0 overflow-hidden opacity-25 pointer-events-none">
                 <img
                   src={activeClip.poster}
@@ -418,7 +365,11 @@ export function ShowreelAct({
 
             <div className="relative z-10 flex justify-center">
               {frameAspect === "16:9" ? (
-                <div className="w-full max-w-6xl aspect-video border border-white/20 bg-black shadow-2xl">
+                <div
+                  className={`w-full ${
+                    activeClip.sourceQuality === "sd" ? "max-w-3xl" : "max-w-6xl"
+                  } aspect-video border border-white/20 bg-black shadow-2xl`}
+                >
                   {renderVideoFrame()}
                 </div>
               ) : (

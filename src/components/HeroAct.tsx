@@ -63,23 +63,10 @@ export function HeroAct() {
         {/* Left: Editorial Headline & Storytelling CTAs */}
         <div className="lg:col-span-7 px-5 sm:px-8 lg:pl-14 lg:pr-8 py-10 lg:py-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="inline-flex items-center border border-[#BFDBFE] bg-white/90 backdrop-blur-md px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-[#1446A0] shadow-xs"
-          >
-            <span>
-              {locale === "vi"
-                ? "PORTFOLIO CHÍNH THỨC, MC SONG NGỮ VIỆT / ANH"
-                : "OFFICIAL PORTFOLIO, BILINGUAL MC (VI / EN)"}
-            </span>
-          </motion.div>
-
-          <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.12 }}
-            className="mt-7"
+            className="mt-0"
           >
             <p className="font-display italic text-2xl sm:text-3xl lg:text-4xl text-[#1446A0] tracking-wide">
               {locale === "vi" ? "MC Song Ngữ" : "Bilingual Event Host"}

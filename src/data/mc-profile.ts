@@ -78,6 +78,7 @@ export interface ShowreelClip {
   fileId?: string;
   videoSrc?: string;
   orientation?: "portrait" | "landscape";
+  sourceQuality?: "hd" | "sd";
   poster: string;
   posterPosition?: string;
 }
@@ -1198,6 +1199,7 @@ export const SHOWREEL_CLIPS: ShowreelClip[] = [
     categoryLabel: { vi: "Kiểm chứng chất giọng", en: "Voice check" },
     videoSrc: "/videos/voice-check-1.mp4",
     orientation: "landscape",
+    sourceQuality: "sd",
     poster: "/images/posters/voice-check-1.webp",
     posterPosition: "object-[50%_20%]",
   },
@@ -1213,6 +1215,7 @@ export const SHOWREEL_CLIPS: ShowreelClip[] = [
     categoryLabel: { vi: "Kiểm chứng chất giọng", en: "Voice check" },
     videoSrc: "/videos/voice-check-2.mp4",
     orientation: "landscape",
+    sourceQuality: "sd",
     poster: "/images/posters/voice-check-2.webp",
     posterPosition: "object-[50%_15%]",
   },
