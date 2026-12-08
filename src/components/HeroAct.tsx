@@ -102,7 +102,7 @@ export function HeroAct() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.32 }}
-            className="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-[#33445E]"
+            className="mt-5 max-w-2xl text-pretty text-sm sm:text-base leading-relaxed text-[#33445E]"
           >
             {t(PROFILE_INFO.heroIntro)}
           </motion.p>

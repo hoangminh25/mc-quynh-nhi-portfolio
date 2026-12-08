@@ -128,7 +128,7 @@ export const PROFILE_INFO = {
     en: "“I'm not just hosting an event, I'm guiding emotion.”",
   },
   heroIntro: {
-    vi: "Quán quân MC Skill Hub và Top 30 The TVFace 2025. Đồng hành cùng các thương hiệu, tập đoàn quốc tế như HSBC, 3M, LG, Lenovo, Intel, VNPT, FPT đến các chương trình đối ngoại cấp Nhà nước tại TP.HCM và toàn quốc.",
+    vi: "Quán quân MC Skill Hub và Top 30 The TVFace 2025. Đồng hành cùng các thương hiệu, tập đoàn quốc tế như HSBC, 3M, LG, Lenovo, Intel, VNPT, FPT đến các chương trình đối ngoại cấp Nhà\u00A0nước tại\u00A0TP.HCM\u00A0và\u00A0toàn\u00A0quốc.",
     en: "Champion of MC Skill Hub and Top 30 The TVFace 2025. Partnering with international brands and corporations such as HSBC, 3M, LG, Lenovo, Intel, VNPT, and FPT, as well as state-level diplomatic programs across Vietnam.",
   },
   personalHighlight: {
