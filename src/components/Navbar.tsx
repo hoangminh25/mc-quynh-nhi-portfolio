@@ -35,13 +35,18 @@ export function Navbar() {
         }`}
       >
         <div className="w-full px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
-          {/* Monogram Brand */}
+          {/* Portrait Brand Logo */}
           <a
             href="#hero"
             className="group flex items-center gap-3 text-left focus:outline-none"
           >
-            <div className="h-9 w-9 border border-[#1446A0] bg-[#EFF6FF] flex items-center justify-center font-display text-lg tracking-wider text-[#1446A0] transition-colors group-hover:bg-[#1446A0] group-hover:text-white">
-              QN
+            <div className="h-10 w-10 rounded-full overflow-hidden border border-[#1446A0]/60 bg-[#EFF6FF] shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/editorial/avatar-logo.webp"
+                alt="MC Quỳnh Nhi"
+                className="h-full w-full object-cover object-[50%_20%]"
+              />
             </div>
             <div className="leading-tight">
               <div className="font-display text-lg sm:text-xl tracking-wide text-[#0A1D3B] font-semibold">

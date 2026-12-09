@@ -4,6 +4,7 @@ import sharp from "sharp";
 
 const ROOT = process.cwd();
 const HERO_PATH = path.join(ROOT, "public", "images", "editorial", "hero-portrait.webp");
+const AVATAR_PATH = path.join(ROOT, "public", "images", "editorial", "avatar-logo.webp");
 const OUT_PATH = path.join(ROOT, "public", "images", "og-preview.jpg");
 
 const W = 1200;
@@ -44,6 +45,17 @@ async function main() {
     .png()
     .toBuffer();
 
+  // Prepare 58x58 circular avatar logo badge (replaces old QN square)
+  const avatarMask58 = Buffer.from(
+    `<svg width="58" height="58" xmlns="http://www.w3.org/2000/svg"><circle cx="29" cy="29" r="28" fill="white"/></svg>`
+  );
+  const avatarBuf = await sharp(AVATAR_PATH)
+    .resize(58, 58, { kernel: sharp.kernel.lanczos3 })
+    .ensureAlpha()
+    .composite([{ input: avatarMask58, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+
   // 2. Render crisp white-to-ice-blue gradient backdrop + left editorial typography
   const bgAndTextSvg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -66,12 +78,11 @@ async function main() {
       <rect x="0" y="0" width="${W}" height="6" fill="#1446A0" />
       <rect x="0" y="${H - 1}" width="${W}" height="1" fill="#D6E4F5" />
 
-      <!-- Monogram badge QN -->
-      <rect x="72" y="74" width="54" height="54" fill="#EFF6FF" stroke="#1446A0" stroke-width="2" />
-      <text x="99" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" fill="#1446A0" letter-spacing="1">QN</text>
+      <!-- Portrait avatar badge ring + site header -->
+      <circle cx="101" cy="101" r="29" fill="none" stroke="#1446A0" stroke-width="2" />
 
-      <text x="144" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#1446A0" letter-spacing="2.8">OFFICIAL PORTFOLIO</text>
-      <text x="144" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">mc-quynh-nhi-portfolio.vercel.app</text>
+      <text x="148" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#1446A0" letter-spacing="2.8">OFFICIAL PORTFOLIO</text>
+      <text x="148" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">mc-quynh-nhi-portfolio.vercel.app</text>
 
       <!-- Subtitle italic + Display Name -->
       <text x="72" y="218" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="38" fill="#1446A0">MC Song Ngữ</text>
@@ -89,7 +100,10 @@ async function main() {
   `;
 
   await sharp(Buffer.from(bgAndTextSvg))
-    .composite([{ input: portraitBuf, left: PORTRAIT_LEFT, top: 6 }])
+    .composite([
+      { input: portraitBuf, left: PORTRAIT_LEFT, top: 6 },
+      { input: avatarBuf, left: 72, top: 72 },
+    ])
     .jpeg({ quality: 91, mozjpeg: true })
     .toFile(OUT_PATH);
 
