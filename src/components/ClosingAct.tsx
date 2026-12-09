@@ -64,6 +64,8 @@ export function ClosingAct({ showContact = false }: { showContact?: boolean }) {
                   </p>
                   <a
                     href={PROFILE_INFO.contact.hotlineHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-0.5 inline-block font-medium text-[#0A1D3B] hover:text-[#1446A0] transition-colors"
                   >
                     {PROFILE_INFO.contact.hotlineDisplay}

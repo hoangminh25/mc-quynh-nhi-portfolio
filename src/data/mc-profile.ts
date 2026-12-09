@@ -175,7 +175,7 @@ export const PROFILE_INFO = {
   ],
   contact: {
     hotlineDisplay: "0898085646",
-    hotlineHref: "tel:0898085646",
+    hotlineHref: "https://zalo.me/0898085646",
     email: "nguyenhuynhquynhnhi@gmail.com",
   },
 };
