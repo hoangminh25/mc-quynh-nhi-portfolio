@@ -36,7 +36,7 @@ export function HostingStylesAct() {
           <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] text-[#0A1D3B] text-balance">
             {locale === "vi"
               ? "Không đóng khung ở một sân khấu duy nhất"
-              : "Five Stage Personas, One Signature Elegance"}
+              : "Four Stage Personas, One Signature Elegance"}
           </h2>
         </div>
 

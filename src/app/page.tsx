@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { AwardsAct } from "@/components/AwardsAct";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { ChapterRail } from "@/components/ChapterRail";
 import { ClosingAct } from "@/components/ClosingAct";
 import { HeroAct } from "@/components/HeroAct";
@@ -19,6 +20,7 @@ export default function HomePage() {
     null
   );
   const [isShowreelPlaying, setIsShowreelPlaying] = useState(false);
+  const [isModalVideoActive, setIsModalVideoActive] = useState(false);
 
   const handleWatchClipFromAwards = (fileId: string) => {
     setSelectedClipFileId(fileId);
@@ -45,6 +47,7 @@ export default function HomePage() {
           <PortfolioAct
             selectedCategory={selectedCategory}
             onCategoryChange={setSelectedCategory}
+            onModalVideoChange={setIsModalVideoActive}
           />
           <ShowreelAct
             selectedFileId={selectedClipFileId}
@@ -54,6 +57,7 @@ export default function HomePage() {
           />
           <ClosingAct />
         </main>
+        <BackgroundMusic isVideoPlaying={isShowreelPlaying || isModalVideoActive} />
       </div>
     </LanguageProvider>
   );

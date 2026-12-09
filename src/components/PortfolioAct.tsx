@@ -26,11 +26,13 @@ import { useLanguage } from "./LanguageContext";
 interface PortfolioActProps {
   selectedCategory: EventCategory;
   onCategoryChange: (cat: EventCategory) => void;
+  onModalVideoChange?: (active: boolean) => void;
 }
 
 export function PortfolioAct({
   selectedCategory,
   onCategoryChange,
+  onModalVideoChange,
 }: PortfolioActProps) {
   const { locale, t } = useLanguage();
   const [activeEvent, setActiveEvent] = useState<EventCaseStudy | null>(null);
@@ -49,13 +51,21 @@ export function PortfolioAct({
     );
   }, [selectedCategory]);
 
+  const closeDossier = () => {
+    setActiveEvent(null);
+    onModalVideoChange?.(false);
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveEvent(null);
+      if (e.key === "Escape") {
+        setActiveEvent(null);
+        onModalVideoChange?.(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [onModalVideoChange]);
 
   const hasEventVideos = (ev: EventCaseStudy) =>
     Boolean((ev.localVideos && ev.localVideos.length > 0) || ev.videoId);
@@ -64,10 +74,12 @@ export function PortfolioAct({
     ev: EventCaseStudy,
     defaultTab: "poster" | "video" = "poster"
   ) => {
+    const showVideo = defaultTab === "video" && hasEventVideos(ev);
     setActiveEvent(ev);
     setActivePhotoIndex(0);
     setActiveVideoIndex(0);
-    setModalTab(defaultTab === "video" && hasEventVideos(ev) ? "video" : "poster");
+    setModalTab(showVideo ? "video" : "poster");
+    onModalVideoChange?.(showVideo);
   };
 
   const categoryLabelFor = (cat: EventCategory) => {
@@ -312,7 +324,7 @@ export function PortfolioAct({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-[#0A1D3B]/85 backdrop-blur-xl flex items-center justify-center p-0 sm:p-6"
-            onClick={() => setActiveEvent(null)}
+            onClick={closeDossier}
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -327,7 +339,10 @@ export function PortfolioAct({
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setModalTab("poster")}
+                      onClick={() => {
+                        setModalTab("poster");
+                        onModalVideoChange?.(false);
+                      }}
                       className={`px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] border cursor-pointer ${
                         modalTab === "poster"
                           ? "border-white bg-white text-[#0A1D3B] font-semibold"
@@ -342,7 +357,10 @@ export function PortfolioAct({
                     {hasEventVideos(activeEvent) && (
                       <button
                         type="button"
-                        onClick={() => setModalTab("video")}
+                        onClick={() => {
+                          setModalTab("video");
+                          onModalVideoChange?.(true);
+                        }}
                         className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] border cursor-pointer ${
                           modalTab === "video"
                             ? "border-white bg-white text-[#0A1D3B] font-semibold"
@@ -510,7 +528,7 @@ export function PortfolioAct({
                     </div>
                     <button
                       type="button"
-                      onClick={() => setActiveEvent(null)}
+                      onClick={closeDossier}
                       aria-label="Close modal"
                       className="p-2 border border-[#D6E4F5] text-[#33445E] hover:text-[#1446A0] hover:border-[#1446A0] cursor-pointer shrink-0"
                     >
@@ -550,11 +568,11 @@ export function PortfolioAct({
                   <div className="mt-8 pt-6 border-t border-[#D6E4F5]">
                     <button
                       type="button"
-                      onClick={() =>
-                        setModalTab((prev) =>
-                          prev === "video" ? "poster" : "video"
-                        )
-                      }
+                      onClick={() => {
+                        const nextTab = modalTab === "video" ? "poster" : "video";
+                        setModalTab(nextTab);
+                        onModalVideoChange?.(nextTab === "video");
+                      }}
                       className="w-full inline-flex items-center justify-center gap-2 bg-[#1446A0] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:bg-[#0A1D3B] transition-colors cursor-pointer"
                     >
                       {modalTab === "video" ? (

@@ -16,7 +16,6 @@ export type EventCategory =
   | "entertainment";
 
 export type HostingStyleId =
-  | "diplomatic"
   | "conference"
   | "gala"
   | "festival"
@@ -290,31 +289,6 @@ export const AWARDS: AwardItem[] = [
 ];
 
 export const HOSTING_STYLES: HostingStyleItem[] = [
-  {
-    id: "diplomatic",
-    title: {
-      vi: "Ngoại giao và Nhà nước",
-      en: "Diplomatic and State Protocol",
-    },
-    tagline: {
-      vi: "Chuẩn mực nghi thức, trang trọng, đối ngoại quốc tế",
-      en: "Protocol accuracy, dignified poise, bilateral events",
-    },
-    description: {
-      vi: "Dẫn dắt các buổi tiếp đón đoàn ngoại giao, lễ ra mắt nền tảng cấp thành phố và chương trình nghệ thuật nhà nước với tác phong chững chạc, phát âm chuẩn danh xưng và tên riêng quốc tế.",
-      en: "Leading official receptions, municipal launches, and state cultural programs with strict protocol accuracy, dignified pacing, and exact pronunciation of international names and titles.",
-    },
-    formats: [
-      { vi: "Đón đoàn ngoại giao", en: "Diplomatic receptions" },
-      { vi: "Sự kiện UBND và Sở Ngành", en: "Government launches" },
-      { vi: "Lễ khởi công và khánh thành", en: "Groundbreaking and ribbon-cutting" },
-    ],
-    toneTags: [
-      { vi: "Áo dài truyền thống", en: "Formal Áo Dài" },
-      { vi: "Song ngữ chuẩn mực", en: "Formal bilingual" },
-    ],
-    image: "/images/editorial/style-diplomatic.webp",
-  },
   {
     id: "conference",
     title: {
