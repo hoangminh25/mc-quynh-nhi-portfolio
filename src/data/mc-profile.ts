@@ -1247,7 +1247,7 @@ export const SHOWREEL_CLIPS: ShowreelClip[] = [
     fileId: "1L5uRe73PPEU8Guy1OBtiagLHPOEcoCC_",
     orientation: "landscape",
     poster: "/images/editorial/about-portrait.webp",
-    posterPosition: "object-top",
+    posterPosition: "object-[50%_16%]",
   },
 
   // English / Bilingual

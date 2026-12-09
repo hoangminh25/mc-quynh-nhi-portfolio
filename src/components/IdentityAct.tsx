@@ -38,19 +38,19 @@ export function IdentityAct() {
       className="relative w-full bg-white text-[#0A1D3B] border-t border-[#D6E4F5] overflow-hidden"
     >
       {/* Full-bleed 50/50 Split */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Edge-to-Edge Portrait (Cobalt Blue Gown) */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        {/* Left Edge-to-Edge Portrait (White Business Suit) */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8 }}
-          className="lg:col-span-5 relative min-h-[480px] lg:min-h-[680px] lg:max-h-[760px] w-full overflow-hidden bg-[#E8F1FC]"
+          className="lg:col-span-5 relative min-h-[500px] lg:min-h-[680px] w-full overflow-hidden bg-[#E8F1FC]"
         >
           <img
             src="/images/editorial/about-portrait.webp"
             alt="Nguyễn Huỳnh Quỳnh Nhi Portrait"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full lg:absolute lg:inset-0 object-cover object-[50%_15%]"
           />
           <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0A1D3B]/90 via-[#0A1D3B]/35 to-transparent pointer-events-none" />
 
@@ -152,8 +152,8 @@ export function IdentityAct() {
             <div className="md:col-span-4 aspect-[4/4.6] overflow-hidden border border-[#D6E4F5] bg-[#F4F8FD]">
               <img
                 src="/images/editorial/about-smile.webp"
-                alt="MC Quỳnh Nhi smiling on set"
-                className="h-full w-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                alt="MC Quỳnh Nhi portrait"
+                className="h-full w-full object-cover object-[50%_15%] hover:scale-105 transition-transform duration-700"
               />
             </div>
           </div>
