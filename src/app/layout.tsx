@@ -19,7 +19,10 @@ const beVietnam = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://mcquynhnhi.vn"
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "https://mc-quynh-nhi-portfolio.vercel.app")
   ),
   title: "MC Song Ngữ Quỳnh Nhi | Official Portfolio",
   description:
@@ -34,18 +37,29 @@ export const metadata: Metadata = {
     "MC Skill Hub",
   ],
   openGraph: {
+    url: "/",
+    siteName: "MC Song Ngữ Quỳnh Nhi",
+    locale: "vi_VN",
     title: "MC Song Ngữ Quỳnh Nhi | Official Portfolio",
     description:
       "“Tôi không chỉ dẫn chương trình, tôi dẫn dắt cảm xúc.” Khám phá hành trình, phong cách dẫn dắt và showreel thực tế của MC Song Ngữ Quỳnh Nhi.",
     type: "website",
     images: [
       {
-        url: "/images/editorial/hero-portrait.webp",
-        width: 1706,
-        height: 2560,
-        alt: "MC Song Ngữ Quỳnh Nhi",
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MC Song Ngữ Quỳnh Nhi Official Portfolio",
+        type: "image/jpeg",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MC Song Ngữ Quỳnh Nhi | Official Portfolio",
+    description:
+      "Quán quân MC Skill Hub và Top 30 The TVFace 2025. Khám phá hành trình, phong cách dẫn dắt và showreel thực tế của MC Song Ngữ Quỳnh Nhi.",
+    images: ["/images/og-preview.jpg"],
   },
 };
 
