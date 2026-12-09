@@ -5,7 +5,7 @@ import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { PROFILE_INFO } from "@/data/mc-profile";
 import { useLanguage } from "./LanguageContext";
 
-export function ClosingAct() {
+export function ClosingAct({ showContact = false }: { showContact?: boolean }) {
   const { locale, t } = useLanguage();
 
   return (
@@ -41,47 +41,52 @@ export function ClosingAct() {
             {t(PROFILE_INFO.stageName)}
           </p>
 
-          {/* Clean Contact Summary Row (No Booking Form / No PDF / No Drive) */}
-          <div className="mt-10 pt-8 border-t border-[#D6E4F5] grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm text-[#33445E]">
-            <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
-                  {locale === "vi" ? "Khu vực" : "Location"}
-                </p>
-                <p className="mt-0.5 font-medium text-[#0A1D3B]">
-                  {locale === "vi" ? "TP.HCM và toàn quốc" : "HCMC and Nationwide"}
-                </p>
+          {/* Clean Contact Summary Row (Only rendered on /contact route) */}
+          {showContact && (
+            <div className="mt-10 pt-8 border-t border-[#D6E4F5] grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm text-[#33445E]">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
+                    {locale === "vi" ? "Khu vực" : "Location"}
+                  </p>
+                  <p className="mt-0.5 font-medium text-[#0A1D3B]">
+                    {locale === "vi" ? "TP.HCM và toàn quốc" : "HCMC and Nationwide"}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5">
-              <Phone className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
-                  Hotline / Zalo
-                </p>
-                <p className="mt-0.5 font-medium text-[#0A1D3B]">
-                  {PROFILE_INFO.contact.hotlineDisplay}
-                </p>
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
+                    Hotline / Zalo
+                  </p>
+                  <a
+                    href={PROFILE_INFO.contact.hotlineHref}
+                    className="mt-0.5 inline-block font-medium text-[#0A1D3B] hover:text-[#1446A0] transition-colors"
+                  >
+                    {PROFILE_INFO.contact.hotlineDisplay}
+                  </a>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5">
-              <Mail className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
-                  Email
-                </p>
-                <a
-                  href={`mailto:${PROFILE_INFO.contact.email}`}
-                  className="mt-0.5 inline-block font-medium text-[#0A1D3B] hover:text-[#1446A0] transition-colors"
-                >
-                  {PROFILE_INFO.contact.email}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Mail className="w-4 h-4 text-[#1446A0] mt-0.5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#647896]">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${PROFILE_INFO.contact.email}`}
+                    className="mt-0.5 inline-block break-all sm:break-normal font-medium text-[#0A1D3B] hover:text-[#1446A0] transition-colors"
+                  >
+                    {PROFILE_INFO.contact.email}
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 

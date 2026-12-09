@@ -174,8 +174,9 @@ export const PROFILE_INFO = {
     },
   ],
   contact: {
-    hotlineDisplay: "09xx xxx xxx",
-    email: "booking@mcquynhnhi.vn",
+    hotlineDisplay: "0898085646",
+    hotlineHref: "tel:0898085646",
+    email: "nguyenhuynhquynhnhi@gmail.com",
   },
 };
 

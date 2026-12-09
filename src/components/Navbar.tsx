@@ -13,10 +13,13 @@ const NAV_LINKS = [
   { href: "#showreel", vi: "Showreel", en: "Showreel" },
 ];
 
-export function Navbar() {
+export function Navbar({ showContact = false }: { showContact?: boolean }) {
   const { locale, setLocale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navLinks = showContact
+    ? [...NAV_LINKS, { href: "#closing", vi: "Liên hệ", en: "Contact" }]
+    : NAV_LINKS;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -60,7 +63,7 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7 xl:gap-10">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -138,7 +141,7 @@ export function Navbar() {
             </div>
 
             <div className="flex flex-col gap-6 my-auto">
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
