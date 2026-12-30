@@ -17,6 +17,7 @@ export type EventCategory =
 
 export type HostingStyleId =
   | "conference"
+  | "sports"
   | "gala"
   | "festival"
   | "wedding";
@@ -316,6 +317,31 @@ export const HOSTING_STYLES: HostingStyleItem[] = [
     image: "/images/editorial/style-conference.webp",
   },
   {
+    id: "sports",
+    title: {
+      vi: "Thể thao và Giải đấu Quốc tế",
+      en: "Sports and International Tournaments",
+    },
+    tagline: {
+      vi: "Năng lượng thể thao, song ngữ linh hoạt, bùng nổ sân đấu",
+      en: "Athletic energy, fluent English hosting, arena presence",
+    },
+    description: {
+      vi: "Đồng hành cùng các giải đấu thể thao chuyên nghiệp trong nước và quốc tế từ Pickleball, bóng chuyền đến ngày hội thể thao thành phố. Truyền tải trọn vẹn tinh thần thi đấu máu lửa và kết nối gần gũi cùng vận động viên, khán giả.",
+      en: "Hosting national and international sporting tournaments from Pickleball opens and volleyball galas to citywide sports festivals, bringing athletic poise, crisp English delivery, and authentic crowd connection.",
+    },
+    formats: [
+      { vi: "Giải Pickleball và thể thao quốc tế", en: "International Pickleball and sports opens" },
+      { vi: "Lễ khai mạc và trao giải", en: "Opening and awards ceremonies" },
+      { vi: "Sport day và team building tiếng Anh", en: "English sport days and team building" },
+    ],
+    toneTags: [
+      { vi: "Trang phục thể thao năng động", en: "Athletic sporty look" },
+      { vi: "Dẫn 100% tiếng Anh và song ngữ", en: "English and bilingual hosting" },
+    ],
+    image: "/images/editorial/style-sports.webp",
+  },
+  {
     id: "gala",
     title: {
       vi: "Gala Dinner và Ra mắt thương hiệu",
@@ -404,6 +430,148 @@ export const PORTFOLIO_CATEGORIES: { id: EventCategory; label: LocalizedText }[]
 ];
 
 export const FEATURED_EVENTS: EventCaseStudy[] = [
+  {
+    id: "app-asia-pickleball-open-2026",
+    title: {
+      vi: "Lễ Khai mạc Giải Pickleball Quốc tế Novaland APP Asia Ho Chi Minh City Open 2026",
+      en: "Novaland APP Asia Ho Chi Minh City Open 2026 Opening Ceremony",
+    },
+    client: "Novaland, APP Asia Tour, SEVA, VPF",
+    category: "entertainment",
+    languageBadge: "English",
+    dateOrYear: "10-13/12/2026",
+    venueOrContext: {
+      vi: "VIAS Pickleball Academy TP.HCM, giải Pickleball quốc tế APP Asia Tour",
+      en: "VIAS Pickleball Academy HCMC, APP Asia Tour International Pickleball Championship",
+    },
+    summary: {
+      vi: "Dẫn dắt bằng tiếng Anh toàn bộ Lễ Khai mạc Giải Pickleball Quốc tế Novaland APP Asia Ho Chi Minh City Open 2026, chào đón các vận động viên quốc tế, ban tổ chức và khởi động 4 ngày tranh tài sôi động tại TP.HCM.",
+      en: "Hosted the Opening Ceremony of the Novaland APP Asia Ho Chi Minh City Open 2026 in English, welcoming international athletes, tournament officials, and launching four days of championship play in Ho Chi Minh City.",
+    },
+    cover: "/images/events/app-asia-pickleball-open-2026.webp",
+    coverPosition: "object-[50%_25%]",
+    posterImage: "/images/events/app-asia-pickleball-open-2026.webp",
+    gallery: makeGallery("app-asia-pickleball-open-2026", 8),
+    localVideos: [
+      {
+        id: "app-asia-pickleball-clip",
+        src: "/videos/app-asia-pickleball-2026.mp4",
+        title: {
+          vi: "Dẫn tiếng Anh Lễ Khai mạc Novaland APP Asia HCMC Open 2026",
+          en: "English Hosting at Novaland APP Asia HCMC Open 2026 Opening Ceremony",
+        },
+        poster: "/images/events/app-asia-pickleball-open-2026.webp",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "hotel-nikko-saigon-15-years",
+    title: {
+      vi: "Lễ Kỷ niệm 15 năm thành lập Hotel Nikko Saigon (2011 - 2026)",
+      en: "Hotel Nikko Saigon 15 Years of Omotenashi: Timeless Elegance (2011 - 2026)",
+    },
+    client: "Hotel Nikko Saigon",
+    category: "brand",
+    secondaryCategories: ["corporate"],
+    languageBadge: "Bilingual VI/EN",
+    dateOrYear: "2026",
+    venueOrContext: {
+      vi: "Khách sạn 5 sao Hotel Nikko Saigon, chủ đề 15 Years of Omotenashi: Timeless Elegance",
+      en: "5-Star Hotel Nikko Saigon Grand Ballroom, 15 Years of Omotenashi: Timeless Elegance",
+    },
+    summary: {
+      vi: "Đồng dẫn song ngữ Việt và Anh đêm tiệc kỷ niệm 15 năm Hotel Nikko Saigon với chủ đề Dấu ấn thanh lịch vượt thời gian, kết nối nghi lễ đập rượu sake truyền thống Nhật Bản Kagami-biraki, vinh danh nhân sự gắn bó và tri ân đối tác.",
+      en: "Co-hosted Hotel Nikko Saigon's 15th Anniversary Gala in Vietnamese and English, guiding the traditional Japanese Kagami-biraki sake barrel ceremony, long-service honors, and executive appreciation.",
+    },
+    cover: "/images/events/hotel-nikko-saigon-15-years.webp",
+    coverPosition: "object-[50%_25%]",
+    posterImage: "/images/events/hotel-nikko-saigon-15-years.webp",
+    gallery: makeGallery("hotel-nikko-saigon-15-years", 11),
+    localVideos: [
+      {
+        id: "hotel-nikko-15-clip",
+        src: "/videos/hotel-nikko-saigon-15-years.mp4",
+        title: {
+          vi: "Dẫn song ngữ nghi lễ Kagami-biraki tại Hotel Nikko Saigon 15 năm",
+          en: "Bilingual Kagami-biraki Ceremony at Hotel Nikko Saigon 15th Anniversary",
+        },
+        poster: "/images/events/hotel-nikko-saigon-15-years.webp",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "hcmc-sports-hub-2026",
+    title: {
+      vi: "Lễ Khai mạc Không gian trưng bày Khoảnh khắc Thể thao (HCMC Sports Hub 2026)",
+      en: "HCMC Sports Hub 2026: Sports Moments Exhibition Opening Ceremony",
+    },
+    client: "UBND TP.HCM và Sở Văn hóa và Thể thao TP.HCM",
+    category: "diplomacy",
+    secondaryCategories: ["entertainment"],
+    languageBadge: "Tiếng Việt",
+    dateOrYear: "2026",
+    venueOrContext: {
+      vi: "Ngày hội Vinh danh Thể thao Thành phố 2026 tại trung tâm TP.HCM, hướng tới Đại hội Thể thao Toàn quốc lần thứ X",
+      en: "Ho Chi Minh City Sports Honors Festival 2026 in downtown HCMC, celebrating the 10th National Sports Games",
+    },
+    summary: {
+      vi: "Đảm nhận vai trò MC cho Lễ Khai mạc Không gian trưng bày hình ảnh, trình chiếu video Khoảnh khắc Thể thao thuộc Ngày hội Vinh danh Thể thao TP.HCM 2026, đồng hành cùng lãnh đạo Thành phố, huấn luyện viên và các vận động viên tiêu biểu.",
+      en: "Hosted the opening ceremony of the Sports Moments Exhibition and HCMC Sports Hub showcase under Ho Chi Minh City's 2026 Sports Honors Festival, welcoming city leaders, coaches, and national athletes.",
+    },
+    cover: "/images/events/hcmc-sports-hub-2026.webp",
+    coverPosition: "object-[65%_20%]",
+    posterImage: "/images/events/hcmc-sports-hub-2026.webp",
+    gallery: makeGallery("hcmc-sports-hub-2026", 10),
+    localVideos: [
+      {
+        id: "hcmc-sports-hub-clip",
+        src: "/videos/hcmc-sports-hub-2026.mp4",
+        title: {
+          vi: "Dẫn Lễ Khai mạc Không gian trưng bày thành tựu thể thao TP.HCM 2026",
+          en: "Hosting HCMC Sports Hub 2026 Exhibition Opening Ceremony",
+        },
+        poster: "/images/events/hcmc-sports-hub-2026.webp",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "thpt-an-nhon-tay-50-years",
+    title: {
+      vi: "Lễ Kỷ niệm 50 năm Thành lập Trường THPT An Nhơn Tây (1976 - 2026)",
+      en: "50th Anniversary Celebration of An Nhon Tay High School (1976 - 2026)",
+    },
+    client: "Sở Giáo dục và Đào tạo TP.HCM, Trường THPT An Nhơn Tây",
+    category: "diplomacy",
+    languageBadge: "Tiếng Việt",
+    dateOrYear: "2026",
+    venueOrContext: {
+      vi: "Trường THPT An Nhơn Tây TP.HCM, chủ đề Dòng chảy 50 năm",
+      en: "An Nhon Tay High School HCMC, 50-Year Heritage Celebration",
+    },
+    summary: {
+      vi: "Đồng dẫn chương trình Lễ Kỷ niệm 50 năm thành lập và phát triển Trường THPT An Nhơn Tây với chủ đề Dòng chảy 50 năm, kết nối trang trọng nghi thức chào cờ, phát biểu lãnh đạo và tri ân các thế hệ thầy cô, học sinh.",
+      en: "Co-hosted the 50th Anniversary Celebration of An Nhon Tay High School under the theme Flow of 50 Years, guiding official ceremonies, leadership addresses, and multi-generational alumni tributes.",
+    },
+    cover: "/images/events/thpt-an-nhon-tay-50-years.webp",
+    coverPosition: "object-[50%_20%]",
+    posterImage: "/images/events/thpt-an-nhon-tay-50-years.webp",
+    gallery: makeGallery("thpt-an-nhon-tay-50-years", 9),
+    localVideos: [
+      {
+        id: "thpt-an-nhon-tay-clip",
+        src: "/videos/thpt-an-nhon-tay-50-years.mp4",
+        title: {
+          vi: "Dẫn đôi Lễ Kỷ niệm 50 năm Trường THPT An Nhơn Tây",
+          en: "Co-Hosting An Nhon Tay High School 50th Anniversary",
+        },
+        poster: "/images/events/thpt-an-nhon-tay-50-years.webp",
+      },
+    ],
+    featured: true,
+  },
   {
     id: "qnap-ai-world-tour",
     title: {
@@ -1161,7 +1329,67 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
 ];
 
 export const SHOWREEL_CLIPS: ShowreelClip[] = [
-  // Spotlight (Default view: 2 requested Voice Check clips right at the very top)
+  // Spotlight (Default view: 4 new event clips at the top starting with THPT An Nhon Tay, followed by Voice Check clips)
+  {
+    id: "clip-thpt-an-nhon-tay-50-years",
+    title: {
+      vi: "Lễ Kỷ niệm 50 năm Trường THPT An Nhơn Tây: Dòng chảy 50 năm",
+      en: "An Nhon Tay High School 50th Anniversary Celebration",
+    },
+    clientOrProgram: "Trường THPT An Nhơn Tây",
+    group: "spotlight",
+    languageLabel: "Tiếng Việt",
+    categoryLabel: { vi: "Kiểm chứng chất giọng", en: "Voice check" },
+    videoSrc: "/videos/thpt-an-nhon-tay-50-years.mp4",
+    orientation: "landscape",
+    poster: "/images/events/thpt-an-nhon-tay-50-years.webp",
+    posterPosition: "object-[50%_20%]",
+  },
+  {
+    id: "clip-app-asia-pickleball-2026",
+    title: {
+      vi: "Lễ Khai mạc Giải Pickleball Quốc tế Novaland APP Asia HCMC Open 2026",
+      en: "Novaland APP Asia Ho Chi Minh City Open 2026 Opening Ceremony",
+    },
+    clientOrProgram: "Novaland và APP Asia Tour",
+    group: "spotlight",
+    languageLabel: "English",
+    categoryLabel: { vi: "Thể thao quốc tế", en: "International Sports" },
+    videoSrc: "/videos/app-asia-pickleball-2026.mp4",
+    orientation: "portrait",
+    poster: "/images/events/app-asia-pickleball-open-2026.webp",
+    posterPosition: "object-[50%_25%]",
+  },
+  {
+    id: "clip-hotel-nikko-15-years",
+    title: {
+      vi: "Kỷ niệm 15 năm Hotel Nikko Saigon: 15 Years of Omotenashi",
+      en: "Hotel Nikko Saigon 15 Years of Omotenashi Anniversary Gala",
+    },
+    clientOrProgram: "Hotel Nikko Saigon",
+    group: "spotlight",
+    languageLabel: "Song ngữ VI/EN",
+    categoryLabel: { vi: "Gala Luxury 5 sao", en: "5-Star Anniversary Gala" },
+    videoSrc: "/videos/hotel-nikko-saigon-15-years.mp4",
+    orientation: "landscape",
+    poster: "/images/events/hotel-nikko-saigon-15-years.webp",
+    posterPosition: "object-[50%_25%]",
+  },
+  {
+    id: "clip-hcmc-sports-hub-2026",
+    title: {
+      vi: "Lễ Khai mạc Không gian trưng bày Khoảnh khắc Thể thao TP.HCM 2026",
+      en: "HCMC Sports Hub 2026 Exhibition Opening Ceremony",
+    },
+    clientOrProgram: "UBND và Sở VH-TT TP.HCM",
+    group: "spotlight",
+    languageLabel: "Tiếng Việt",
+    categoryLabel: { vi: "Chương trình Thành phố", en: "City Official Event" },
+    videoSrc: "/videos/hcmc-sports-hub-2026.mp4",
+    orientation: "portrait",
+    poster: "/images/events/hcmc-sports-hub-2026.webp",
+    posterPosition: "object-[65%_20%]",
+  },
   {
     id: "clip-voice-check-1",
     title: {
