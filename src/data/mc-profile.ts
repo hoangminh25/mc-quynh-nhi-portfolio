@@ -507,8 +507,8 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
   {
     id: "hcmc-sports-hub-2026",
     title: {
-      vi: "Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
-      en: "National Sports Games Exhibition at Lam Son Park",
+      vi: "Khai mạc Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
+      en: "Opening of the National Sports Games Exhibition at Lam Son Park",
     },
     client: "UBND TP.HCM và Sở Văn hóa và Thể thao TP.HCM",
     category: "diplomacy",
@@ -520,7 +520,7 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
       en: "Lam Son Park, Ho Chi Minh City, celebrating the 10th National Sports Games 2026",
     },
     summary: {
-      vi: "Đảm nhận vai trò MC cho Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn thuộc Ngày hội Vinh danh Thể thao TP.HCM 2026, đồng hành cùng lãnh đạo Thành phố, huấn luyện viên và các vận động viên tiêu biểu.",
+      vi: "Đảm nhận vai trò MC cho lễ Khai mạc Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn thuộc Ngày hội Vinh danh Thể thao TP.HCM 2026, đồng hành cùng lãnh đạo Thành phố, huấn luyện viên và các vận động viên tiêu biểu.",
       en: "Hosted the opening of the National Sports Games Exhibition at Lam Son Park under Ho Chi Minh City's 2026 Sports Honors Festival, welcoming city leaders, coaches, and national athletes.",
     },
     cover: "/images/events/hcmc-sports-hub-2026.webp",
@@ -532,8 +532,8 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
         id: "hcmc-sports-hub-clip",
         src: "/videos/hcmc-sports-hub-2026.mp4",
         title: {
-          vi: "Dẫn chương trình Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
-          en: "Hosting the National Sports Games Exhibition at Lam Son Park",
+          vi: "Dẫn chương trình Khai mạc Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
+          en: "Hosting the Opening of the National Sports Games Exhibition at Lam Son Park",
         },
         poster: "/images/events/hcmc-sports-hub-2026.webp",
       },
@@ -1382,8 +1382,8 @@ export const SHOWREEL_CLIPS: ShowreelClip[] = [
   {
     id: "clip-hcmc-sports-hub-2026",
     title: {
-      vi: "Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
-      en: "National Sports Games Exhibition at Lam Son Park",
+      vi: "Khai mạc Khu trưng bày Đại hội Thể thao Toàn quốc ở Công viên Lam Sơn",
+      en: "Opening of the National Sports Games Exhibition at Lam Son Park",
     },
     clientOrProgram: "UBND và Sở VH-TT TP.HCM",
     group: "spotlight",
