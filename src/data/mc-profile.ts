@@ -61,6 +61,7 @@ export interface EventCaseStudy {
   summary: LocalizedText;
   cover: string;
   coverPosition?: string;
+  coverFit?: "cover" | "contain";
   posterImage: string;
   gallery?: string[];
   localVideos?: EventLocalVideo[];
@@ -81,6 +82,7 @@ export interface ShowreelClip {
   sourceQuality?: "hd" | "sd";
   poster: string;
   posterPosition?: string;
+  posterFit?: "cover" | "contain";
 }
 
 const makeGallery = (folder: string, count: number): string[] =>
@@ -450,6 +452,7 @@ export const FEATURED_EVENTS: EventCaseStudy[] = [
     },
     cover: "/images/events/app-asia-pickleball-open-2026.webp",
     coverPosition: "object-[50%_25%]",
+    coverFit: "contain",
     posterImage: "/images/events/app-asia-pickleball-open-2026.webp",
     gallery: makeGallery("app-asia-pickleball-open-2026", 8),
     localVideos: [
@@ -1359,6 +1362,7 @@ export const SHOWREEL_CLIPS: ShowreelClip[] = [
     orientation: "portrait",
     poster: "/images/events/app-asia-pickleball-open-2026.webp",
     posterPosition: "object-[50%_25%]",
+    posterFit: "contain",
   },
   {
     id: "clip-hotel-nikko-15-years",

@@ -152,18 +152,40 @@ export function PortfolioAct({
               }`}
             >
               <div
-                className={`lg:col-span-7 relative min-h-[300px] sm:h-[420px] lg:h-[480px] overflow-hidden bg-[#0A1D3B] ${
+                className={`lg:col-span-7 relative ${
+                  story.coverFit === "contain"
+                    ? "h-[460px] sm:h-[540px] lg:h-[560px]"
+                    : "min-h-[300px] sm:h-[420px] lg:h-[480px]"
+                } overflow-hidden bg-[#0A1D3B] ${
                   reverseOnDesktop ? "lg:order-2" : "lg:order-1"
                 }`}
               >
+                {story.coverFit === "contain" && (
+                  <>
+                    <img
+                      src={story.cover}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover blur-2xl scale-110 opacity-50"
+                    />
+                    <div
+                      className="absolute inset-0 bg-[#0A1D3B]/35"
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
                 <img
                   src={story.cover}
                   alt={t(story.title)}
-                  className={`h-full w-full object-cover ${
-                    story.coverPosition ?? "object-top"
-                  } hover:scale-103 transition-transform duration-700`}
+                  className={
+                    story.coverFit === "contain"
+                      ? "relative z-10 h-full w-full object-contain hover:scale-[1.02] transition-transform duration-700"
+                      : `h-full w-full object-cover ${
+                          story.coverPosition ?? "object-top"
+                        } hover:scale-103 transition-transform duration-700`
+                  }
                 />
-                <span className="absolute top-5 left-5 bg-[#0A1D3B]/90 backdrop-blur-md border border-[#93C5FD]/50 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E0EEFF]">
+                <span className="absolute z-20 top-5 left-5 bg-[#0A1D3B]/90 backdrop-blur-md border border-[#93C5FD]/50 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E0EEFF]">
                   {story.languageBadge}
                 </span>
               </div>
@@ -262,18 +284,31 @@ export function PortfolioAct({
                 onClick={() => openDossier(ev, "poster")}
                 className="group relative aspect-[4/3] w-full overflow-hidden bg-[#0A1D3B] text-left focus:outline-none cursor-pointer"
               >
+                {ev.coverFit === "contain" && (
+                  <img
+                    src={ev.cover}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover blur-xl scale-110 opacity-50"
+                  />
+                )}
                 <img
                   src={ev.cover}
                   alt={t(ev.title)}
                   loading="lazy"
-                  className={`h-full w-full object-cover ${
-                    ev.coverPosition ?? "object-top"
-                  } transition-transform duration-700 group-hover:scale-105`}
+                  className={
+                    ev.coverFit === "contain"
+                      ? "relative z-10 h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                      : `h-full w-full object-cover ${
+                          ev.coverPosition ?? "object-top"
+                        } transition-transform duration-700 group-hover:scale-105`
+                  }
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D3B]/95 via-[#0A1D3B]/25 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+                <div className="absolute z-20 inset-0 bg-gradient-to-t from-[#0A1D3B]/95 via-[#0A1D3B]/25 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
 
                 {/* Top badges */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                <div className="absolute z-20 top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                   <span className="border border-[#93C5FD]/50 bg-[#0A1D3B]/85 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#E0EEFF]">
                     {ev.languageBadge}
                   </span>
@@ -297,7 +332,7 @@ export function PortfolioAct({
                 </div>
 
                 {/* Bottom caption */}
-                <div className="absolute inset-x-0 bottom-0 p-5">
+                <div className="absolute z-20 inset-x-0 bottom-0 p-5">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#93C5FD] truncate">
                     {ev.client}
                   </p>

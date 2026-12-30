@@ -230,22 +230,35 @@ export function ShowreelAct({
           <div className="w-full grid grid-cols-1 lg:grid-cols-12">
             {/* Left: Crisp Stage Poster + Interactive Play Medallion */}
             <div className="lg:col-span-8 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[560px] w-full overflow-hidden group bg-[#06142B]">
+              {activeClip.posterFit === "contain" && (
+                <img
+                  key={`${activeClip.poster}-bg`}
+                  src={activeClip.poster}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover blur-2xl scale-110 opacity-45"
+                />
+              )}
               <img
                 key={activeClip.poster}
                 src={activeClip.poster}
                 alt={t(activeClip.title)}
-                className={`h-full w-full object-cover ${
-                  activeClip.posterPosition ?? "object-top"
-                } transition-transform duration-1000 group-hover:scale-[1.02]`}
+                className={
+                  activeClip.posterFit === "contain"
+                    ? "relative z-10 h-full w-full object-contain transition-transform duration-1000 group-hover:scale-[1.02]"
+                    : `h-full w-full object-cover ${
+                        activeClip.posterPosition ?? "object-top"
+                      } transition-transform duration-1000 group-hover:scale-[1.02]`
+                }
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#06142B]/75 via-[#06142B]/15 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#06142B]/35 via-transparent to-[#06142B]/35" />
+              <div className="absolute z-20 inset-0 bg-gradient-to-t from-[#06142B]/75 via-[#06142B]/15 to-transparent" />
+              <div className="absolute z-20 inset-0 bg-gradient-to-r from-[#06142B]/35 via-transparent to-[#06142B]/35" />
 
               <button
                 type="button"
                 onClick={() => onSetPlaying(true)}
                 aria-label={t(activeClip.title)}
-                className="absolute inset-0 flex flex-col items-center justify-center gap-4 cursor-pointer focus:outline-none"
+                className="absolute z-20 inset-0 flex flex-col items-center justify-center gap-4 cursor-pointer focus:outline-none"
               >
                 <span className="relative flex items-center justify-center">
                   <span className="absolute h-28 w-28 rounded-full border border-[#93C5FD]/40 animate-ping" />
@@ -260,7 +273,7 @@ export function ShowreelAct({
                 type="button"
                 onClick={() => handleStepClip(-1)}
                 aria-label="Previous showreel clip"
-                className="hidden sm:flex absolute z-10 left-5 lg:left-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute z-30 left-5 lg:left-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -268,7 +281,7 @@ export function ShowreelAct({
                 type="button"
                 onClick={() => handleStepClip(1)}
                 aria-label="Next showreel clip"
-                className="hidden sm:flex absolute z-10 right-5 lg:right-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute z-30 right-5 lg:right-8 top-1/2 -translate-y-1/2 h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0A1D3B]/75 backdrop-blur-md text-white hover:bg-white hover:text-[#0A1D3B] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -444,17 +457,30 @@ export function ShowreelAct({
                 }`}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#06142B]">
+                  {clip.posterFit === "contain" && (
+                    <img
+                      src={clip.poster}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover blur-xl scale-110 opacity-45"
+                    />
+                  )}
                   <img
                     src={clip.poster}
                     alt={t(clip.title)}
                     loading="lazy"
-                    className={`h-full w-full object-cover ${
-                      clip.posterPosition ?? "object-top"
-                    } transition-transform duration-500 group-hover:scale-105`}
+                    className={
+                      clip.posterFit === "contain"
+                        ? "relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        : `h-full w-full object-cover ${
+                            clip.posterPosition ?? "object-top"
+                          } transition-transform duration-500 group-hover:scale-105`
+                    }
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071630]/90 via-transparent to-transparent" />
+                  <div className="absolute z-20 inset-0 bg-gradient-to-t from-[#071630]/90 via-transparent to-transparent" />
 
-                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                  <div className="absolute z-20 top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                     <span className="bg-[#0A1D3B]/85 backdrop-blur-sm border border-[#93C5FD]/40 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#E0EEFF]">
                       {clip.languageLabel}
                     </span>
